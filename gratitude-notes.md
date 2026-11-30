@@ -1119,3 +1119,13 @@ What's yours?
 2️⃣ Yummy food today. Toast, meats, soup, and desserts.
 
 3️⃣ Loved the farm and being outdoors. The wife planned it well and timed it just right before the rain.
+
+## Gratitude note #106
+
+*2026-11-30*
+
+1️⃣ Went ice skating with the kids. Two of them were first-timers, and all of them showed grit.
+
+2️⃣ Watched Hexed with the kids.
+
+3️⃣ Yummy dinner, and we used L's brownie as D's birthday cake.
