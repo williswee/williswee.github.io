@@ -2,8 +2,8 @@ name: Publish scheduled gratitude note
 
 on:
   schedule:
-    # 07:15 SGT (UTC+8) on 30 November = 23:15 UTC on 29 November
-    - cron: '15 23 29 11 *'
+    # Daily at 07:15 SGT (UTC+8) = 23:15 UTC (no-ops cleanly when no note is due)
+    - cron: '15 23 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
