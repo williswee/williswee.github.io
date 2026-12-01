@@ -1129,3 +1129,13 @@ What's yours?
 2️⃣ Watched Hexed with the kids.
 
 3️⃣ Yummy dinner, and we used L's brownie as D's birthday cake.
+
+## Gratitude note #107
+
+*2026-12-01*
+
+1️⃣ Kids having fun, and lots of family bonding time.
+
+2️⃣ Shopping was fruitful and efficient.
+
+3️⃣ Had one of the best dinners yet at Taverna by The Tokyo Restaurant. So yummy.
