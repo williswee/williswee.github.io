@@ -1148,5 +1148,41 @@
         "bytes": 30840
       }
     ]
+  },
+  {
+    "page": "thoughts/boy-following-girls.html",
+    "source_url": "https://substack-post-media.s3.amazonaws.com/public/images/0a705ab1-3d2d-420e-8461-d72316cc1cd4_1500x1046.jpeg",
+    "original": "images/essay-imports/boy-following-girls-1-original-307e1ac93b66.jpg",
+    "original_bytes": 692991,
+    "declared_before": [
+      1456,
+      1015
+    ],
+    "verified": [
+      1500,
+      1046
+    ],
+    "variants": [
+      {
+        "width": 640,
+        "path": "../images/essay-imports/boy-following-girls-1-640-9f8c81e2baf3.webp",
+        "bytes": 71612
+      },
+      {
+        "width": 960,
+        "path": "../images/essay-imports/boy-following-girls-1-960-0aa240cb3c6b.webp",
+        "bytes": 136032
+      },
+      {
+        "width": 1440,
+        "path": "../images/essay-imports/boy-following-girls-1-1440-3fbea04cfa5d.webp",
+        "bytes": 237736
+      },
+      {
+        "width": 1500,
+        "path": "../images/essay-imports/boy-following-girls-1-1500-2bc625b77b27.webp",
+        "bytes": 214326
+      }
+    ]
   }
 ]
