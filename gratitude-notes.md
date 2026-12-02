@@ -1149,3 +1149,13 @@ What's yours?
 2️⃣ Did a forest hike. It was dirty, but a different experience for the family. We even saw a snake with its prey in its mouth. A rare sight.
 
 3️⃣ Had a chance to do massages with two of my girls. Not bad, not bad.
+
+## Gratitude note #109
+
+*2026-12-03*
+
+1️⃣ Enjoyed an old-school breakfast place. Everyone was happy.
+
+2️⃣ Tried pickleball with the kids and parents. Everyone had fun.
+
+3️⃣ Had nasi lemak for dinner. Kids want it again. Adults seem OK to comply.
