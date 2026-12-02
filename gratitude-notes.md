@@ -1139,3 +1139,13 @@ What's yours?
 2️⃣ Shopping was fruitful and efficient.
 
 3️⃣ Had one of the best dinners yet at Taverna by The Tokyo Restaurant. So yummy.
+
+## Gratitude note #108
+
+*2026-12-02*
+
+1️⃣ My girls were very kind to a boy after seeing his mom cry. It showed real empathy on their part. I'm so proud of them.
+
+2️⃣ Did a forest hike. It was dirty, but a different experience for the family. We even saw a snake with its prey in its mouth. A rare sight.
+
+3️⃣ Had a chance to do massages with two of my girls. Not bad, not bad.
