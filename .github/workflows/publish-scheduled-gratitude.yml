@@ -9,7 +9,7 @@ on:
       dry_run:
         description: 'Validate queued notes and Pages build trigger without publishing'
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: write
