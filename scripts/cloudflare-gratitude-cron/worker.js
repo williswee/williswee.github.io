@@ -17,7 +17,7 @@ async function triggerWorkflow(env, dryRun = false) {
     },
     body: JSON.stringify({
       ref: 'main',
-      inputs: { dry_run: dryRun },
+      inputs: { dry_run: String(dryRun) },
     }),
   });
 
