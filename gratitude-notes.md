@@ -1159,3 +1159,13 @@ What's yours?
 2️⃣ Tried pickleball with the kids and parents. Everyone had fun.
 
 3️⃣ Had nasi lemak for dinner. Kids want it again. Adults seem OK to comply.
+
+## Gratitude note #110
+
+*2026-12-04*
+
+1️⃣ Go-karting was fun. The staff were kind enough to give the kids a few extra laps.
+
+2️⃣ I love chrysanthemum ginseng tea.
+
+3️⃣ Not the most fun day, tbh. But we got through.
