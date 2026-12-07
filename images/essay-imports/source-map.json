@@ -1184,5 +1184,41 @@
         "bytes": 214326
       }
     ]
+  },
+  {
+    "page": "thoughts/negativity.html",
+    "source_url": "https://substack-post-media.s3.amazonaws.com/public/images/f53fae78-c26f-4f28-bef5-5bc8648c4249_1752x897.png",
+    "original": "images/essay-imports/negativity-1-original-726b60068ac8.png",
+    "original_bytes": 1522494,
+    "declared_before": [
+      1456,
+      745
+    ],
+    "verified": [
+      1752,
+      897
+    ],
+    "variants": [
+      {
+        "width": 640,
+        "path": "../images/essay-imports/negativity-1-640-3d0d82113c8d.webp",
+        "bytes": 26522
+      },
+      {
+        "width": 960,
+        "path": "../images/essay-imports/negativity-1-960-0a15fa76bb5d.webp",
+        "bytes": 46486
+      },
+      {
+        "width": 1440,
+        "path": "../images/essay-imports/negativity-1-1440-fa58ea172103.webp",
+        "bytes": 79876
+      },
+      {
+        "width": 1752,
+        "path": "../images/essay-imports/negativity-1-1752-3459c5e154b5.webp",
+        "bytes": 109088
+      }
+    ]
   }
 ]
