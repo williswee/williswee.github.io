@@ -1169,3 +1169,13 @@ What's yours?
 2️⃣ I love chrysanthemum ginseng tea.
 
 3️⃣ Not the most fun day, tbh. But we got through.
+
+## Gratitude note #111
+
+*2026-12-07*
+
+1️⃣ Ice skating again. The kids showed a lot of grit. It was fascinating to see them still loving it even after falling quite a bit.
+
+2️⃣ Baking again. I love how hands-on my kids are.
+
+3️⃣ The kids really loved the city and already want to go back to explore more. It's been a fruitful trip. I got to see sides of them I hadn't seen before, especially their grit, sensibility, and empathy.
