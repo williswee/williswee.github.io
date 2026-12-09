@@ -1,6 +1,9 @@
 name: Publish scheduled gratitude note
 
 on:
+  schedule:
+    # Fallback daily at 09:00 SGT (UTC+8) = 01:00 UTC (no-ops cleanly if Cloudflare already published)
+    - cron: '0 1 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

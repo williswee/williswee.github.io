@@ -30,7 +30,24 @@ async function triggerWorkflow(env, dryRun = false) {
 }
 
 export default {
-  async scheduled(_event, env, ctx) {
-    ctx.waitUntil(triggerWorkflow(env, false));
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(
+      triggerWorkflow(env, false)
+        .then((result) => {
+          console.log('Dispatched gratitude workflow', {
+            cron: event.cron,
+            scheduledTime: event.scheduledTime,
+            ...result,
+          });
+        })
+        .catch((error) => {
+          console.error('Failed to dispatch gratitude workflow', {
+            cron: event.cron,
+            scheduledTime: event.scheduledTime,
+            error: error instanceof Error ? error.message : String(error),
+          });
+          throw error;
+        })
+    );
   },
 };

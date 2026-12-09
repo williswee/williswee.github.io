@@ -3,6 +3,9 @@ main = "worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = false
 
+[observability]
+enabled = true
+
 [triggers]
 # Daily at 07:15 SGT (UTC+8) = 23:15 UTC
 crons = ["15 23 * * *"]
