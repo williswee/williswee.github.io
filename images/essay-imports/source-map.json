@@ -1220,5 +1220,36 @@
         "bytes": 109088
       }
     ]
+  },
+  {
+    "page": "thoughts/lilmissdoodle.html",
+    "source_url": "https://substack-post-media.s3.amazonaws.com/public/images/cda45a33-e132-458c-91cc-5f54d2730222_1080x1350.png",
+    "original": "images/essay-imports/lilmissdoodle-1-original-2999946ff1ec.png",
+    "original_bytes": 1384659,
+    "declared_before": [
+      1080,
+      1350
+    ],
+    "verified": [
+      1080,
+      1350
+    ],
+    "variants": [
+      {
+        "width": 640,
+        "path": "../images/essay-imports/lilmissdoodle-1-640-ffccc69b8e80.webp",
+        "bytes": 112938
+      },
+      {
+        "width": 960,
+        "path": "../images/essay-imports/lilmissdoodle-1-960-4facd5241981.webp",
+        "bytes": 205074
+      },
+      {
+        "width": 1080,
+        "path": "../images/essay-imports/lilmissdoodle-1-1080-2f2f91d3fb67.webp",
+        "bytes": 288530
+      }
+    ]
   }
 ]
