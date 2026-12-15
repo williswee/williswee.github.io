@@ -1229,3 +1229,13 @@ What's yours?
 2️⃣ Kids continue to be serious about lilmissdoodle.com and got a few more customers. They weren't afraid to introduce and sell too. Fascinating to watch.
 
 3️⃣ The 3 girls washed dishes together last night. One soaps, one rinses, and the youngest dries.
+
+## Gratitude note #117
+
+*2026-12-15*
+
+1️⃣ Launched [@lil.miss.doodle](https://lilmissdoodle.com/) and had a lot of fun with it. Some new orders came in and it was so fun to see Diana and Laura’s reaction. 😂 They had to discuss how they are going to split the work.
+
+2️⃣ Went picture frame shopping with Diana to fulfill two orders. She asked a lot of questions and got to learn about COGS and profit margins.
+
+3️⃣ Aunt is feeling much better. She looks healthier too. The wife and kids helped to take care of her and are having fun too.
