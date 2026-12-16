@@ -1239,3 +1239,13 @@ What's yours?
 2️⃣ Went picture frame shopping with Diana to fulfill two orders. She asked a lot of questions and got to learn about COGS and profit margins.
 
 3️⃣ Aunt is feeling much better. She looks healthier too. The wife and kids helped to take care of her and are having fun too.
+
+## Gratitude note #118
+
+*2026-12-16*
+
+1️⃣ Girls continue to be fascinated with [@lil.miss.doodle](https://lilmissdoodle.com/). They got a few more orders and now have a backlog. They were discussing who will fulfill which order. They were also surprised that sales have crossed S$100.
+
+2️⃣ Diana was very eager to fulfill orders to turn sales into earned revenue. I'm surprised how driven she is, and she took her work very seriously.
+
+3️⃣ Ate Indian curries yesterday with naan and rice. Super yummy. I love it. Diana loved it so much that she ate almost one portion of palak paneer on her own.
