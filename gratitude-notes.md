@@ -1249,3 +1249,13 @@ What's yours?
 2️⃣ Diana was very eager to fulfill orders to turn sales into earned revenue. I'm surprised how driven she is, and she took her work very seriously.
 
 3️⃣ Ate Indian curries yesterday with naan and rice. Super yummy. I love it. Diana loved it so much that she ate almost one portion of palak paneer on her own.
+
+## Gratitude note #119
+
+*2026-12-17*
+
+1️⃣ Did up the [P&L for @lil.miss.doodle](https://lilmissdoodle.com/pnl). They were amazed by the numbers. They've learned so much.
+
+2️⃣ All three girls spent time working on the art piece orders. Some friction and learning points. It's been a very rewarding journey so far.
+
+3️⃣ Great to catch up with my brother. Spontaneous and fun.
