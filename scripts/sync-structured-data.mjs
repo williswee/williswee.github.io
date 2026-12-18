@@ -203,9 +203,13 @@ export async function planStructuredData({ root = defaultRoot } = {}) {
     const archiveFacts = pageFacts(archive, 'thoughts/index.html', `${site}thoughts/`);
     const list = one(elements(archiveFacts.clean, 'ul').filter(match =>
         attributes(tags(match[0], 'ul')[0][0]).id === 'article-list'), 'thoughts/index.html', '#article-list')[1];
-    const archiveLinks = elements(list, 'a').map(link => ({
-        slug: attributes(tags(link[0], 'a')[0][0]).href, name: plainText(link[1])
-    }));
+    const archiveLinks = elements(list, 'a').map(link => {
+        const titleMatch = link[1].match(/<span\s+class="list-title">([\s\S]*?)<\/span>/i);
+        return {
+            slug: attributes(tags(link[0], 'a')[0][0]).href,
+            name: plainText(titleMatch ? titleMatch[1] : link[1])
+        };
+    });
     const slugs = archiveLinks.map(link => link.slug);
     if (!slugs.length || new Set(slugs).size !== slugs.length || slugs.some(slug => !/^[a-z0-9-]+\.html$/.test(slug) || slug === 'index.html')) {
         fail('thoughts/index.html', 'Expected unique local essay links, with no archive or nonarticle links.');

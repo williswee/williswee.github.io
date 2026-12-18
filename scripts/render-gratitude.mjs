@@ -1,7 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { renderHeader, normalizeNavigation } from './site-navigation.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const markdownPath = path.join(root, 'gratitude-notes.md');
@@ -108,6 +107,18 @@ function renderParagraph(value) {
     return isEmphasized ? `<em>${rendered}</em>` : rendered;
 }
 
+function wrapMonochromeEmojis(html) {
+    const emojiRe = /(\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*)/gu;
+    const skipSingle = /^[\u2190-\u21FF\u00A9\u00AE\u2122\u203C\u2049\u25AA-\u25FE\u2600-\u2604]$/;
+    return html.split(/(<[^>]+>)/g).map((part) => {
+        if (!part || part.startsWith('<')) return part;
+        return part.replace(emojiRe, (match) => {
+            if (skipSingle.test(match)) return match;
+            return `<span class="emoji-mono" aria-hidden="true">${match}</span>`;
+        });
+    }).join('');
+}
+
 function humanDate(value) {
     const [year, month, day] = value.split('-').map(Number);
     return new Intl.DateTimeFormat('en-GB', {
@@ -118,115 +129,172 @@ function humanDate(value) {
     }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
+const numberedRe = /^(?:1️⃣|2️⃣|3️⃣|4️⃣|[1-4]\.)\s*/u;
+
+function renderNoteBody(paragraphs) {
+    const rendered = paragraphs.map((p) => renderParagraph(p));
+    const numberedCount = rendered.filter((p) => numberedRe.test(p)).length;
+    let bodyHtml;
+    if (numberedCount >= 2) {
+        const listItems = [];
+        const trailingMeta = [];
+        for (const p of rendered) {
+            if (numberedRe.test(p)) {
+                listItems.push({ main: p.replace(numberedRe, '').trim(), quotes: [] });
+            } else if (/^(&quot;|“|")/.test(p) && listItems.length > 0) {
+                listItems[listItems.length - 1].quotes.push(p);
+            } else {
+                trailingMeta.push(p);
+            }
+        }
+        const itemsHtml = listItems
+            .map(({ main, quotes }) => {
+                const qHtml = quotes.map((q) => `<blockquote>${q}</blockquote>`).join('');
+                return `<li><div>${main}${qHtml}</div></li>`;
+            })
+            .join('\n            ');
+        const metaHtml = trailingMeta.length
+            ? '\n          ' + trailingMeta.map((m) => `<p class="gratitude-note-meta">${m}</p>`).join('\n          ')
+            : '';
+        bodyHtml = `<ol class="gratitude-items">\n            ${itemsHtml}\n          </ol>${metaHtml}`;
+    } else {
+        bodyHtml = rendered.map((p) => `<p>${p}</p>`).join('\n          ');
+    }
+    return wrapMonochromeEmojis(bodyHtml);
+}
+
 const noteMarkup = [...notes]
     .reverse()
-    .map((note) => `
-                <article class="gratitude-note" id="note-${note.number}" data-note-number="${note.number}" tabindex="-1">
-                    <div class="gratitude-note-heading">
-                        <div>
-                            <h2><a href="#note-${note.number}" title="Link to gratitude note #${note.number}">Gratitude note #${note.number}<span class="gratitude-permalink-cue" aria-hidden="true">#</span></a></h2>
-                            <time datetime="${note.date}">${humanDate(note.date)}</time>
-                        </div>
-                    </div>
-                    <div class="gratitude-note-body">
-${note.paragraphs.map((paragraph) => `                        <p>${renderParagraph(paragraph)}</p>`).join('\n')}
-                    </div>
-                </article>`)
+    .map((note) => `<article class="gratitude-note gratitude-entry prose" id="note-${note.number}" data-note-number="${note.number}" tabindex="-1">
+          <div class="gratitude-head">
+            <h2>Gratitude note #${note.number}</h2>
+            <time datetime="${note.date}">${humanDate(note.date)}</time>
+          </div>
+          ${renderNoteBody(note.paragraphs)}
+        </article>`)
     .join('\n');
 
-const html = normalizeNavigation(`<!DOCTYPE html>
+const DICE_SVG = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14"/><circle cx="7" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>';
+
+const html = `<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gratitude Notes - Willis Wee</title>
-    <meta name="description" content="A growing archive of Willis Wee's daily gratitude notes—three small things worth noticing.">
-    <meta name="theme-color" content="#07101d">
-    <link rel="canonical" href="https://williswee.com/gratitude.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Willis Wee">
-    <meta property="og:title" content="Gratitude Notes - Willis Wee">
-    <meta property="og:description" content="A growing archive of Willis Wee&#x27;s daily gratitude notes—three small things worth noticing.">
-    <meta property="og:url" content="https://williswee.com/gratitude.html">
-    <meta property="og:image" content="https://williswee.com/avatar.png">
-    <meta property="og:image:width" content="256">
-    <meta property="og:image:height" content="256">
-    <meta property="og:image:alt" content="Willis Wee&#x27;s avatar.">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Gratitude Notes - Willis Wee">
-    <meta name="twitter:description" content="A growing archive of Willis Wee&#x27;s daily gratitude notes—three small things worth noticing.">
-    <meta name="twitter:image" content="https://williswee.com/avatar.png">
-    <meta name="twitter:image:alt" content="Willis Wee&#x27;s avatar.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="thoughts/reading-room.css?v=1.28">
-    <link rel="stylesheet" href="gratitude-game.css?v=2">
-    <link rel="icon" type="image/png" href="avatar.png">
-    <script src="reading-nav.js?v=1.3"></script>
-    <script src="gratitude.js?v=2.5" defer></script>
-    <script src="site-analytics.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070707">
+  <title>Gratitude Notes - Willis Wee</title>
+  <meta name="description" content="A growing archive of Willis Wee's daily gratitude notes—three small things worth noticing.">
+  <link rel="canonical" href="https://williswee.com/gratitude.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Willis Wee">
+  <meta property="og:title" content="Gratitude Notes - Willis Wee">
+  <meta property="og:description" content="A growing archive of Willis Wee&#x27;s daily gratitude notes—three small things worth noticing.">
+  <meta property="og:url" content="https://williswee.com/gratitude.html">
+  <meta property="og:image" content="https://williswee.com/avatar.png">
+  <meta property="og:image:width" content="256">
+  <meta property="og:image:height" content="256">
+  <meta property="og:image:alt" content="Willis Wee&#x27;s avatar.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gratitude Notes - Willis Wee">
+  <meta name="twitter:description" content="A growing archive of Willis Wee&#x27;s daily gratitude notes—three small things worth noticing.">
+  <meta name="twitter:image" content="https://williswee.com/avatar.png">
+  <meta name="twitter:image:alt" content="Willis Wee&#x27;s avatar.">
+  <link rel="icon" type="image/png" href="/avatar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/chapters.css?v=1">
+  <script src="/chapters.js?v=1" defer></script>
+  <script src="site-analytics.js?v=2" defer></script>
 </head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to gratitude notes</a>
 
-<body class="gratitude-page">
-    <a class="skip-link" href="#main-content">Skip to gratitude notes</a>
-    ${renderHeader('gratitude.html')}
-    <div class="reading-landscape reading-landscape--portrait gratitude-landscape" aria-hidden="true">
-        <img src="images/game-world/gratitude-evening-journal-v1.webp" alt="" width="768" height="2048" decoding="async">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand" href="/">Willis Wee</a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="/work.html">Work</a>
+        <a href="/coaching.html">Coaching</a>
+        <a href="/thoughts/">Writing</a>
+        <a href="/play">Play</a>
+        <a href="/books.html">Books</a>
+        <a href="/guide.html">User guide</a>
+        <a href="/gratitude.html" aria-current="page">Gratitude</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary>Menu <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary>
+        <nav class="mobile-menu-panel" aria-label="Mobile navigation">
+          <a href="/">Home</a>
+          <a href="/work.html">Work</a>
+          <a href="/coaching.html">Coaching</a>
+          <a href="/thoughts/">Writing</a>
+          <a href="/play">Play</a>
+          <a href="/books.html">Books</a>
+          <a href="/guide.html">User guide</a>
+          <a href="/gratitude.html" aria-current="page">Gratitude</a>
+        </nav>
+      </details>
     </div>
-    <div class="reading-shell">
-        <main id="main-content" tabindex="-1">
-            <a class="gratitude-back" href="/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg>Home</a>
-            <section class="gratitude-hero" aria-labelledby="gratitude-title">
-                <div class="gratitude-intro-copy">
-                    <h1 id="gratitude-title">Gratitude.</h1>
-                    <p class="gratitude-intro">Every weekday, I write down three small things that brought me joy.</p>
-                </div>
-                <div class="gratitude-toolbar">
-                    <p class="gratitude-count">${notes.length} ${notes.length === 1 ? 'note' : 'notes'}</p>
-                    <button class="random-pick-btn" id="random-gratitude-btn" type="button" aria-label="Read a random gratitude note" hidden>
-                        <span class="random-pick-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14"/><path d="M6 6h1v1H6zM13 13h1v1h-1zM9.5 9.5h1v1h-1z" fill="currentColor" stroke="none"/></svg></span>
-                        <span>Random pick</span>
-                    </button>
-                </div>
-                <p class="visually-hidden" id="random-gratitude-status" role="status" aria-live="polite" aria-atomic="true"></p>
-            </section>
+  </header>
 
-            <div class="gratitude-notes" aria-label="Gratitude notes, latest first">
-${noteMarkup}
-            </div>
-        </main>
+  <main id="main-content">
+    <section class="chapter-plate plate-0 plate-hero plate-hero--compact">
+      <div class="plate-inner">
+        <div class="hero-statement">
+          <h1>Gratitude</h1>
+        </div>
+        <div class="toolbar-row toolbar-row--flush">
+          <p class="lede">Every weekday, I write down three small things that brought me joy.</p>
+          <div class="toolbar-actions">
+            <span class="muted gratitude-count" id="gratitude-status" role="status" aria-live="polite">${notes.length} ${notes.length === 1 ? 'note' : 'notes'}</span>
+            <button class="cta-outline" id="random-gratitude-btn" type="button">${DICE_SVG}<span>Random pick</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <footer class="follow-strip">
-            <a class="footer-home" href="index.html#archive">Back to my notes</a>
-            <span class="follow-strip-label">Follow</span>
-            <div class="follow-strip-icons">
-                <a href="https://williswee.substack.com" class="follow-icon" target="_blank" rel="noopener noreferrer" aria-label="Substack (opens in a new tab)">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-                </a>
-                <a href="https://x.com/williswee" class="follow-icon" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/in/williswee/" class="follow-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-            </div>
-        </footer>
+    <section class="chapter-plate plate-1">
+      <div class="plate-inner">
+        <div class="reading-column" id="gratitude-list" aria-label="Gratitude notes, latest first">
+          ${noteMarkup}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="chapters-footer">
+    <div class="chapters-footer-inner">
+      <span>© 2026 Willis Wee</span>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/work.html">Work</a>
+        <a href="/coaching.html">Coaching</a>
+        <a href="/thoughts/">Writing</a>
+        <a href="/play">Play</a>
+        <a href="/books.html">Books</a>
+        <a href="/guide.html">User guide</a>
+        <a href="/gratitude.html">Gratitude</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
     </div>
-    <div class="floating-gratitude-dock" id="floating-gratitude-dock" role="group" aria-label="Gratitude note navigation" hidden>
-        <button class="dock-btn dock-btn--shuffle" id="gratitude-dock-shuffle-btn" type="button" aria-label="Pick another random gratitude note">
-            <span class="random-pick-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14"/><path d="M6 6h1v1H6zM13 13h1v1h-1zM9.5 9.5h1v1h-1z" fill="currentColor" stroke="none"/></svg></span>
-            <span>Another pick</span>
-        </button>
-        <button class="dock-btn dock-btn--top" id="gratitude-dock-top-btn" type="button" aria-label="Clear focus mode and return to the top of the gratitude notes">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg><span>Top</span>
-        </button>
-    </div>
+  </footer>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      window.initChaptersSpotlight?.({
+        containerSelector: '#gratitude-list',
+        itemSelector: 'article.gratitude-entry',
+        triggerSelector: '#random-gratitude-btn',
+        statusSelector: '#gratitude-status',
+        againLabel: 'Random again',
+        getCountLabel: (n) => n === 1 ? '1 note' : n + ' notes',
+        getPickLabel: (el) => (el.querySelector('h2')?.textContent?.trim() || 'Note') + ' selected'
+      });
+    });
+  </script>
 </body>
-
 </html>
-`, 'gratitude.html');
+`;
 
 if (checkOnly) {
     const currentHtml = await readFile(outputPath, 'utf8').catch((error) => {

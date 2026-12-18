@@ -50,7 +50,7 @@ test('--check detects generated markup drift and sitemap drift independently', a
     const directory = await fixture(t);
     assert.equal(render(directory).status, 0);
     const [html, sitemap] = await outputs(directory);
-    await writeFile(path.join(directory, 'gratitude.html'), html.toString().replace('Gratitude.</h1>', 'Journal.</h1>'));
+    await writeFile(path.join(directory, 'gratitude.html'), html.toString().replace('Gratitude</h1>', 'Journal</h1>'));
     let before = await outputs(directory);
     let result = render(directory, '--check');
     assert.equal(result.status, 1);
@@ -92,7 +92,7 @@ test('valid notes render idempotently without changing their permalinks', async 
     assert.equal(first.status, 0, first.stderr);
     const firstOutputs = await outputs(directory);
     const html = firstOutputs[0].toString();
-    assert.equal((html.match(/class="gratitude-note"/g) ?? []).length, numbers.length);
+    assert.equal((html.match(/class="gratitude-note /g) ?? []).length, numbers.length);
     for (const number of numbers) {
         assert.equal((html.match(new RegExp(`id="note-${number}"`, 'g')) ?? []).length, 1);
     }
@@ -111,8 +111,8 @@ test('a new unique note updates the page and sitemap while keeping existing IDs'
     assert.equal(result.status, 0, result.stderr);
     const [htmlBuffer, sitemapBuffer] = await outputs(directory);
     const html = htmlBuffer.toString();
-    assert.equal((html.match(/class="gratitude-note"/g) ?? []).length, numbers.length + 1);
-    assert.match(html, new RegExp(`<p class="gratitude-count">${numbers.length + 1} notes</p>`));
+    assert.equal((html.match(/class="gratitude-note /g) ?? []).length, numbers.length + 1);
+    assert.match(html, new RegExp(`gratitude-count[^>]*>${numbers.length + 1} notes<`));
     for (const number of [...numbers, nextNumber]) {
         assert.equal((html.match(new RegExp(`id="note-${number}"`, 'g')) ?? []).length, 1);
     }
