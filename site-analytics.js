@@ -53,7 +53,8 @@
                 track('coaching_note_link_click');
             } else if (!onCoaching && url.origin === window.location.origin && toCoaching) {
                 track('coaching_cta_click');
-            } else if (url.hostname === 'intro.co' && url.pathname === '/williswee') {
+            } else if (url.hostname === 'intro.co' && url.pathname === '/williswee' &&
+                !url.hash.startsWith('#:~:') && !link.closest('#wall-of-love')) {
                 track('coaching_booking_click');
             }
         }

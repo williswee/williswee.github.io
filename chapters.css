@@ -1421,8 +1421,12 @@ button.cta-outline:focus-visible,
   cursor: pointer;
   transition: opacity 180ms var(--ease);
 }
-.paper-cta:hover,
-.paper-cta:focus-visible { opacity: 0.86; }
+.paper-cta:hover:not(:disabled),
+.paper-cta:focus-visible:not(:disabled) { opacity: 0.86; }
+.paper-cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 
 .paper-link {
   color: var(--paper-fg);
@@ -1959,9 +1963,14 @@ button.cta-outline:focus-visible,
   resize: vertical;
   min-height: 7.5rem;
 }
-.field input:hover,
-.field textarea:hover {
+.field input:hover:not(:disabled),
+.field textarea:hover:not(:disabled) {
   border-color: var(--paper-fg);
+}
+.field input:disabled,
+.field textarea:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
 }
 .field input:focus,
 .field textarea:focus {
@@ -2005,6 +2014,9 @@ button.cta-outline:focus-visible,
   background: var(--paper-fg);
   color: var(--paper-bg);
 }
+form[data-note-state="success"] .coaching-note-status {
+  margin-top: 0;
+}
 .coaching-note-status[data-state="error"] {
   border-width: 2px;
 }
@@ -2024,10 +2036,14 @@ button.cta-outline:focus-visible,
   cursor: pointer;
   transition: background-color 180ms var(--ease), color 180ms var(--ease);
 }
-.coaching-note-provider:hover,
-.coaching-note-provider:focus-visible {
+.coaching-note-provider:hover:not(:disabled),
+.coaching-note-provider:focus-visible:not(:disabled) {
   background: var(--paper-fg);
   color: var(--paper-bg);
+}
+.coaching-note-provider:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 .form-privacy {
   margin: 0.9rem 0 0;
