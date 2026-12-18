@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/chapters.css?v=2">
-  <script src="/chapters.js?v=2" defer></script>
+  <link rel="stylesheet" href="/chapters.css?v=3">
+  <script src="/chapters.js?v=3" defer></script>
   <script src="../site-analytics.js?v=2" defer></script>
   <script type="application/ld+json" id="structured-data">
         {
@@ -1043,14 +1043,14 @@
         triggerSelector: '#random-essay-btn',
         statusSelector: '#essay-count',
         againLabel: 'Random again',
-        openLabel: 'Open essay',
+        openLabel: 'Read',
         getOpenLink: (li) => li.querySelector('a'),
         getCountLabel: (n) => n === 1 ? '1 essay' : n + ' essays',
         getPickLabel: (li) => 'Picked: ' + (li.querySelector('.list-title')?.textContent?.trim() || 'Essay')
       });
 
       input?.addEventListener('input', () => {
-        spotlight?.clear();
+        spotlight?.clear(false);
         const q = input.value.trim().toLowerCase();
         let shown = 0;
         items.forEach(li => {
@@ -1060,6 +1060,7 @@
         });
         countEl.textContent = shown === 1 ? '1 essay' : shown + ' essays';
         emptyEl.hidden = shown > 0;
+        spotlight?.refresh();
       });
     });
   

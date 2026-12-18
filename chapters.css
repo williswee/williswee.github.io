@@ -1264,15 +1264,20 @@ button.cta-outline,
   cursor: pointer;
   transition: border-color 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
 }
-a.cta-outline:hover,
-button.cta-outline:hover,
-.cta-outline:hover,
-a.cta-outline:focus-visible,
-button.cta-outline:focus-visible,
-.cta-outline:focus-visible {
+a.cta-outline:hover:not(:disabled),
+button.cta-outline:hover:not(:disabled),
+.cta-outline:hover:not(:disabled),
+a.cta-outline:focus-visible:not(:disabled),
+button.cta-outline:focus-visible:not(:disabled),
+.cta-outline:focus-visible:not(:disabled) {
   border-color: var(--fg);
   background: var(--fg);
   color: var(--plane-0);
+}
+button.cta-outline:disabled,
+.cta-outline:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
 }
 .cta-outline svg,
 .pick-dock-btn svg {
@@ -2092,7 +2097,7 @@ form[data-note-state="success"] .coaching-note-status {
 }
 
 /* Unified Spotlight Focus Mode (Writing, Books, Gratitude, Play) */
-.spotlight-container {
+.spotlight-container.has-spotlight {
   padding-bottom: 4.5rem;
 }
 .spotlight-container.is-focus-active > .spotlight-item {
@@ -2113,8 +2118,9 @@ form[data-note-state="success"] .coaching-note-status {
 .gratitude-entry.is-spotlight {
   background: var(--plane-2);
   border: 1px solid var(--fg);
-  padding: 1.75rem 1.85rem;
-  margin-block: 0.75rem;
+  padding: 1.65rem 1.35rem;
+  margin-inline: -1.35rem;
+  margin-block: 0;
 }
 .gratitude-entry.is-spotlight .gratitude-items li {
   color: var(--fg);
@@ -2138,6 +2144,10 @@ form[data-note-state="success"] .coaching-note-status {
   border-color: var(--paper-bg);
   margin-inline: -1.15rem;
 }
+.chapter-list li.is-spotlight:focus-visible {
+  outline-color: var(--paper-fg);
+  outline-offset: -3px;
+}
 .chapter-list li.is-spotlight :focus-visible {
   outline-color: var(--paper-fg);
 }
@@ -2156,7 +2166,7 @@ form[data-note-state="success"] .coaching-note-status {
 .pick-dock {
   position: fixed;
   left: 50%;
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.5rem));
   transform: translate(-50%, 16px);
   z-index: 95;
   display: flex;
@@ -2166,9 +2176,11 @@ form[data-note-state="success"] .coaching-note-status {
   background: var(--dock-bg);
   backdrop-filter: blur(12px);
   border: 1px solid var(--hairline-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
   opacity: 0;
   pointer-events: none;
-  max-width: calc(100vw - 1.5rem);
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
   transition: opacity 200ms var(--ease), transform 220ms var(--ease);
 }
 .pick-dock.is-visible {
@@ -2195,15 +2207,22 @@ form[data-note-state="success"] .coaching-note-status {
   white-space: nowrap;
   transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
 }
-.pick-dock-btn:hover {
+.pick-dock [data-dock-open] {
+  border-color: var(--hairline);
+}
+.pick-dock-btn:hover:not(:disabled) {
   border-color: var(--hairline-strong);
+}
+.pick-dock-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
 }
 .pick-dock-btn--primary {
   background: var(--fg);
   color: var(--plane-0);
   border-color: var(--fg);
 }
-.pick-dock-btn--primary:hover {
+.pick-dock-btn--primary:hover:not(:disabled) {
   opacity: 0.88;
   border-color: var(--fg);
 }
@@ -2212,11 +2231,8 @@ form[data-note-state="success"] .coaching-note-status {
   min-width: 44px;
   justify-content: center;
 }
-.pick-dock-btn--quiet:hover {
+.pick-dock-btn--quiet:hover:not(:disabled) {
   color: var(--fg);
-}
-.pick-dock [data-dock-open][hidden] + [data-dock-top] {
-  margin-left: auto;
 }
 .gratitude-head {
   display: flex;
@@ -2420,13 +2436,14 @@ form[data-note-state="success"] .coaching-note-status {
     padding-bottom: 3.2rem;
   }
   .gratitude-entry.is-spotlight {
-    padding: 1.35rem 1.15rem;
-  }
-  .chapter-list li.is-spotlight {
+    padding: 1.65rem 0.85rem;
     margin-inline: -0.85rem;
   }
+  .chapter-list li.is-spotlight {
+    margin-inline: 0;
+  }
   .chapter-list li.is-spotlight a {
-    padding-inline: 0.85rem;
+    padding-inline: 1rem;
   }
   .article-prose .emissions-chart {
     padding: 1.1rem 1rem;
@@ -2447,11 +2464,8 @@ form[data-note-state="success"] .coaching-note-status {
     gap: 0.65rem;
   }
   .pick-dock {
-    width: calc(100vw - 1.5rem);
-    justify-content: flex-start;
-  }
-  .pick-dock [data-dock-open]:not([hidden]) {
-    margin-inline: auto;
+    width: max-content;
+    max-width: calc(100% - 1.5rem);
   }
   .pick-dock-btn {
     padding: 0.5rem 0.65rem;
@@ -2500,7 +2514,7 @@ form[data-note-state="success"] .coaching-note-status {
   .cta-row--buttons > .cta-outline {
     flex: 1 1 0;
   }
-  .pick-dock [data-dock-top] span {
+  .pick-dock:has([data-dock-open]:not([hidden])) [data-dock-top] span {
     display: none;
   }
   .pick-dock-btn {

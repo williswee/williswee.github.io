@@ -337,7 +337,7 @@
 
     const againLabel = config.againLabel || 'Random again';
     const diceSvg = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14"/><circle cx="7" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>';
-    const upSvg = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 9l5-5 5 5"/></svg>';
+    const upSvg = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h10M10 16V7M6 11l4-4 4 4"/></svg>';
     const closeSvg = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
 
     dock.innerHTML = `
@@ -363,6 +363,9 @@
     let lastPicked = null;
     let dockFrameQueued = false;
     let settlingUntil = 0;
+    let settleTimer = null;
+    let showFrameId = null;
+    let setHashBySpotlight = false;
 
     function allItems() {
       return Array.from(container.querySelectorAll(config.itemSelector));
@@ -383,8 +386,9 @@
 
     function safeBounds() {
       const top = headerBottom() + 20;
-      const dockH = dock.hidden ? 64 : dock.getBoundingClientRect().height + 24;
-      const bottom = Math.max(top + 120, window.innerHeight - dockH - 16);
+      const dockBottom = dock.hidden ? 16 : (parseFloat(window.getComputedStyle(dock).bottom) || 16);
+      const dockH = (dock.hidden ? 56 : dock.offsetHeight) + dockBottom + 12;
+      const bottom = Math.max(top + 120, window.innerHeight - dockH);
       return { top, bottom };
     }
 
@@ -394,10 +398,17 @@
         window.clearTimeout(hideTimer);
         hideTimer = null;
       }
+      if (showFrameId) {
+        window.cancelAnimationFrame(showFrameId);
+        showFrameId = null;
+      }
       if (show) {
         if (dock.hidden) {
           dock.hidden = false;
-          window.requestAnimationFrame(() => dock.classList.add('is-visible'));
+          showFrameId = window.requestAnimationFrame(() => {
+            showFrameId = null;
+            if (activeItem && !dock.hidden) dock.classList.add('is-visible');
+          });
         } else {
           dock.classList.add('is-visible');
         }
@@ -411,45 +422,79 @@
       }
     }
 
+    function syncTriggerAvailability() {
+      const count = visibleItems().length;
+      triggerBtn.disabled = count < 2;
+      dockRandomBtn.disabled = count < 2;
+    }
+
     function updateDockAndFocus() {
       dockFrameQueued = false;
-      const triggerRect = triggerBtn.getBoundingClientRect();
-      const triggerPastHeader = triggerRect.bottom < headerBottom();
-      setDockVisible(Boolean(activeItem || triggerPastHeader));
-      dockClearBtn.hidden = !activeItem;
 
-      if (activeItem) {
-        if (performance.now() < settlingUntil) {
-          container.classList.add('is-focus-active');
-        } else {
-          const bounds = safeBounds();
-          const rect = activeItem.getBoundingClientRect();
-          const inView = rect.bottom > bounds.top && rect.top < bounds.bottom;
-          container.classList.toggle('is-focus-active', inView);
-        }
-      } else {
-        container.classList.remove('is-focus-active');
+      if (!activeItem) {
+        setDockVisible(false);
+        dockClearBtn.hidden = true;
+        container.classList.remove('is-focus-active', 'has-spotlight');
+        return;
       }
+
+      if (performance.now() < settlingUntil) {
+        setDockVisible(true);
+        dockClearBtn.hidden = false;
+        container.classList.add('is-focus-active', 'has-spotlight');
+        return;
+      }
+
+      const bounds = safeBounds();
+      const rect = activeItem.getBoundingClientRect();
+      const farOutside = rect.bottom < -window.innerHeight * 0.65 || rect.top > window.innerHeight * 1.65;
+      if (farOutside) {
+        clearSpotlight(true);
+        return;
+      }
+
+      const inView = rect.bottom > bounds.top && rect.top < bounds.bottom;
+      setDockVisible(true);
+      dockClearBtn.hidden = false;
+      container.classList.add('has-spotlight');
+      container.classList.toggle('is-focus-active', inView);
     }
 
     function queueDockUpdate() {
-      if (dockFrameQueued) return;
+      if (!activeItem || dockFrameQueued) return;
       dockFrameQueued = true;
       window.requestAnimationFrame(updateDockAndFocus);
     }
 
-    function clearSpotlight(restoreStatus) {
+    function clearSpotlight(restoreStatus, restoreFocus = false) {
+      if (settleTimer) {
+        window.clearTimeout(settleTimer);
+        settleTimer = null;
+      }
+      settlingUntil = 0;
+      const previousItem = activeItem;
+      const focusWasInDock = dock.contains(document.activeElement);
       if (activeItem) {
         activeItem.classList.remove('is-spotlight');
         activeItem = null;
       }
-      container.classList.remove('is-focus-active');
+      container.classList.remove('is-focus-active', 'has-spotlight');
       dockOpenLink.hidden = true;
       dockClearBtn.hidden = true;
+      if (restoreFocus && focusWasInDock) {
+        const prevRect = previousItem?.getBoundingClientRect();
+        const prevInView = Boolean(prevRect && prevRect.bottom > headerBottom() && prevRect.top < window.innerHeight);
+        const focusTarget = prevInView ? previousItem : triggerBtn;
+        focusTarget?.focus({ preventScroll: true });
+      }
+      setDockVisible(false);
+      if (setHashBySpotlight) {
+        setHashBySpotlight = false;
+        try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+      }
       if (restoreStatus && statusEl && config.getCountLabel) {
         statusEl.textContent = config.getCountLabel(visibleItems().length);
       }
-      queueDockUpdate();
     }
 
     function alignInSafeViewport(el) {
@@ -461,9 +506,15 @@
         : bounds.top;
       const targetY = Math.max(0, window.scrollY + rect.top - desiredTop);
       const distance = Math.abs(targetY - window.scrollY);
-      // Instant jump for long distances (e.g. 119 gratitude notes) so the picked note snaps immediately into calm focus
+      // Instant jump for long distances (e.g. 120 gratitude notes) so the picked note snaps immediately into calm focus
       const useInstant = reducedMotion.matches || distance > window.innerHeight * 1.4;
-      settlingUntil = performance.now() + (useInstant ? 150 : 900);
+      const settleMs = useInstant ? 150 : 900;
+      settlingUntil = performance.now() + settleMs;
+      if (settleTimer) window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        settleTimer = null;
+        queueDockUpdate();
+      }, settleMs + 30);
       window.scrollTo({
         top: targetY,
         behavior: useInstant ? 'instant' : 'smooth'
@@ -484,7 +535,7 @@
       activeItem = el;
       lastPicked = el;
       el.classList.add('is-spotlight');
-      container.classList.add('is-focus-active');
+      container.classList.add('is-focus-active', 'has-spotlight');
       spin(sourceBtn);
 
       if (config.getOpenLink || config.getOpenHref) {
@@ -511,7 +562,10 @@
       }
 
       if (el.id) {
-        try { window.history.replaceState(null, '', `#${encodeURIComponent(el.id)}`); } catch (_) {}
+        try {
+          window.history.replaceState(null, '', `#${encodeURIComponent(el.id)}`);
+          setHashBySpotlight = true;
+        } catch (_) {}
       }
 
       if (statusEl && config.getPickLabel) {
@@ -523,15 +577,17 @@
 
       window.requestAnimationFrame(() => {
         alignInSafeViewport(el);
-        el.focus({ preventScroll: true });
+        if (sourceBtn !== dockRandomBtn) {
+          el.focus({ preventScroll: true });
+        }
         updateDockAndFocus();
       });
     }
 
     function pickRandom(e) {
       const pool = visibleItems();
-      if (!pool.length) return;
-      const choices = pool.length > 1 ? pool.filter(el => el !== lastPicked) : pool;
+      if (pool.length < 2) return;
+      const choices = pool.filter(el => el !== lastPicked);
       const pick = choices[Math.floor(Math.random() * choices.length)];
       spotlightItem(pick, e?.currentTarget);
     }
@@ -540,35 +596,60 @@
     dockRandomBtn.addEventListener('click', pickRandom);
 
     dockTopBtn.addEventListener('click', () => {
-      clearSpotlight(true);
-      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-      window.setTimeout(() => triggerBtn.focus({ preventScroll: true }), 180);
+      const useInstant = reducedMotion.matches || window.scrollY > window.innerHeight * 1.4;
+      clearSpotlight(true, false);
+      window.scrollTo({ top: 0, behavior: useInstant ? 'instant' : 'smooth' });
+      window.requestAnimationFrame(() => triggerBtn.focus({ preventScroll: true }));
     });
 
     dockClearBtn.addEventListener('click', () => {
-      clearSpotlight(true);
+      clearSpotlight(true, true);
     });
 
-    // Clicking any dimmed item exits focus mode smoothly
-    container.addEventListener('click', (e) => {
-      if (!activeItem) return;
-      const clickedItem = e.target.closest(config.itemSelector);
-      if (clickedItem && clickedItem !== activeItem) {
-        clearSpotlight(true);
+    // Clear smooth-scroll settle guard as soon as the user manually scrolls or touches
+    function cancelSettleOnUserInput() {
+      if (activeItem && settlingUntil > 0) {
+        settlingUntil = 0;
+        queueDockUpdate();
       }
+    }
+    window.addEventListener('wheel', cancelSettleOnUserInput, { passive: true });
+    window.addEventListener('touchstart', cancelSettleOnUserInput, { passive: true });
+
+    // Dismiss spotlight if mobile menu opens so dock never overlaps the drawer
+    if (mobileMenu) {
+      mobileMenu.addEventListener('toggle', () => {
+        if (mobileMenu.open && activeItem) clearSpotlight(true, false);
+      });
+    }
+
+    // Clicking anywhere outside the spotlighted item & dock exits focus mode cleanly;
+    // tapping a dimmed link while in focus mode dismisses spotlight instead of hijacking navigation
+    document.addEventListener('click', (e) => {
+      if (!activeItem) return;
+      if (activeItem.contains(e.target) || dock.contains(e.target) || triggerBtn.contains(e.target)) return;
+      if (container.classList.contains('is-focus-active') && container.contains(e.target) && e.target.closest('a[href]')) {
+        e.preventDefault();
+      }
+      clearSpotlight(true, false);
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && activeItem) {
-        clearSpotlight(true);
+        clearSpotlight(true, true);
       }
     });
 
     window.addEventListener('scroll', queueDockUpdate, { passive: true });
     window.addEventListener('resize', queueDockUpdate);
+    syncTriggerAvailability();
     updateDockAndFocus();
 
-    return { clear: () => clearSpotlight(true), spotlight: spotlightItem };
+    return {
+      clear: (restoreStatus = true) => clearSpotlight(restoreStatus),
+      refresh: syncTriggerAvailability,
+      spotlight: spotlightItem
+    };
   };
 
   // 8. Random essay navigation on individual essay pages (Coaching Formspree AJAX is handled by coaching-contact.js)
