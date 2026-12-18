@@ -1259,3 +1259,13 @@ What's yours?
 2️⃣ All three girls spent time working on the art piece orders. Some friction and learning points. It's been a very rewarding journey so far.
 
 3️⃣ Great to catch up with my brother. Spontaneous and fun.
+
+## Gratitude note #120
+
+*2026-12-18*
+
+1️⃣ Got to meet some of my daughter’s friends. Interesting to watch their interactions and dynamics. Because I played with them, I became part of the crew.
+
+2️⃣ Salmon rice and sushi for dinner. Yum. Also had a terrible lunch order, but the staff were kind enough to take feedback and refund it.
+
+3️⃣ Watched Harry Potter.
