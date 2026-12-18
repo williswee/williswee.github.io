@@ -203,8 +203,8 @@ const html = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/chapters.css?v=1">
-  <script src="/chapters.js?v=1" defer></script>
+  <link rel="stylesheet" href="/chapters.css?v=2">
+  <script src="/chapters.js?v=2" defer></script>
   <script src="site-analytics.js?v=2" defer></script>
 </head>
 <body>
