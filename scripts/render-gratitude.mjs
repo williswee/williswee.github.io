@@ -129,6 +129,40 @@ function humanDate(value) {
     }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
+function shortDate(value) {
+    const [year, month, day] = value.split('-').map(Number);
+    return new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        timeZone: 'UTC',
+    }).format(new Date(Date.UTC(year, month - 1, day)));
+}
+
+function monthLabel(ym) {
+    const [year, month] = ym.split('-').map(Number);
+    return new Intl.DateTimeFormat('en-GB', {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+    }).format(new Date(Date.UTC(year, month - 1, 1)));
+}
+
+function shortMonth(ym) {
+    const [year, month] = ym.split('-').map(Number);
+    return new Intl.DateTimeFormat('en-GB', {
+        month: 'short',
+        timeZone: 'UTC',
+    }).format(new Date(Date.UTC(year, month - 1, 1)));
+}
+
+function formatDateRange(earliestYm, latestYm) {
+    const [y1] = earliestYm.split('-');
+    const [y2] = latestYm.split('-');
+    if (earliestYm === latestYm) return `${shortMonth(earliestYm)} ${y1}`;
+    if (y1 === y2) return `${shortMonth(earliestYm)}–${shortMonth(latestYm)} ${y1}`;
+    return `${shortMonth(earliestYm)} ${y1}–${shortMonth(latestYm)} ${y2}`;
+}
+
 const numberedRe = /^(?:1️⃣|2️⃣|3️⃣|4️⃣|[1-4]\.)\s*/u;
 
 function renderNoteBody(paragraphs) {
@@ -163,18 +197,63 @@ function renderNoteBody(paragraphs) {
     return wrapMonochromeEmojis(bodyHtml);
 }
 
-const noteMarkup = [...notes]
-    .reverse()
-    .map((note) => `<article class="gratitude-note gratitude-entry prose" id="note-${note.number}" data-note-number="${note.number}" tabindex="-1">
+const DICE_SVG = '<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="3" y="3" width="14" height="14"/><circle cx="7" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>';
+const LINK_SVG = '<svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg>';
+
+const latestFirst = [...notes].reverse();
+const monthsOrder = [...new Set(latestFirst.map((n) => n.date.slice(0, 7)))];
+const byMonth = new Map(monthsOrder.map((ym) => [ym, latestFirst.filter((n) => n.date.slice(0, 7) === ym)]));
+const chronoMonths = [...monthsOrder].reverse();
+const spansMultipleYears = new Set(chronoMonths.map((ym) => ym.slice(0, 4))).size > 1;
+const rangeLabel = formatDateRange(chronoMonths[0], chronoMonths[chronoMonths.length - 1]);
+const totalCountLabel = `${notes.length} ${notes.length === 1 ? 'note' : 'notes'}`;
+
+let tallyIdx = 0;
+let prevTallyYear = null;
+const tallyGroups = chronoMonths
+    .map((ym) => {
+        const list = [...byMonth.get(ym)].reverse();
+        const year = ym.slice(0, 4);
+        const showYear = spansMultipleYears && prevTallyYear !== null && year !== prevTallyYear;
+        prevTallyYear = year;
+        const label = showYear ? `${shortMonth(ym)} ’${year.slice(2)}` : shortMonth(ym);
+        const fullMonth = monthLabel(ym);
+        const cells = list
+            .map((note) => {
+                const tab = tallyIdx === 0 ? '0' : '-1';
+                tallyIdx += 1;
+                return `<button class="tally-cell" type="button" tabindex="${tab}" data-note-number="${note.number}" data-label="#${note.number} · ${shortDate(note.date)}" aria-label="Jump to Gratitude note #${note.number}, ${humanDate(note.date)}"></button>`;
+            })
+            .join('');
+        return `<div class="tally-month"><a class="tally-month-lbl" href="#month-${ym}" aria-label="Jump to ${fullMonth} (${list.length} ${list.length === 1 ? 'note' : 'notes'})">${label}</a><div class="tally-grid" role="group" aria-label="${fullMonth}">${cells}</div></div>`;
+    })
+    .join('');
+
+const chapterMarkup = monthsOrder
+    .map((ym) => {
+        const list = byMonth.get(ym);
+        const countLabel = list.length === 1 ? '1 note' : `${list.length} notes`;
+        const entries = list
+            .map((note) => `<article class="gratitude-note gratitude-entry prose" id="note-${note.number}" data-note-number="${note.number}" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #${note.number}</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="${note.number}" aria-label="Copy link to Gratitude note #${note.number}">Gratitude note #${note.number}<span class="copy-cue">${LINK_SVG}</span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="${note.date}">${humanDate(note.date)}</time>
           </div>
           ${renderNoteBody(note.paragraphs)}
         </article>`)
+            .join('\n');
+        return `<section class="month-chapter" id="month-${ym}" aria-labelledby="heading-${ym}">
+          <div class="month-chapter-head">
+            <h2 id="heading-${ym}">${monthLabel(ym)}</h2>
+            <span class="muted tabular">${countLabel}</span>
+          </div>
+          ${entries}
+        </section>`;
+    })
     .join('\n');
-
-const DICE_SVG = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14"/><circle cx="7" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>';
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -203,8 +282,8 @@ const html = `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/chapters.css?v=4">
-  <script src="/chapters.js?v=4" defer></script>
+  <link rel="stylesheet" href="/chapters.css?v=5">
+  <script src="/chapters.js?v=5" defer></script>
   <script src="site-analytics.js?v=2" defer></script>
 </head>
 <body>
@@ -239,25 +318,37 @@ const html = `<!DOCTYPE html>
   </header>
 
   <main id="main-content">
-    <section class="chapter-plate plate-0 plate-hero plate-hero--compact">
+    <section class="chapter-plate plate-0 plate-hero plate-hero--compact plate-hero--notebook">
       <div class="plate-inner">
-        <div class="hero-statement">
-          <h1>Gratitude</h1>
-        </div>
-        <div class="toolbar-row toolbar-row--flush">
-          <p class="lede">Every weekday, I write down three small things that brought me joy.</p>
-          <div class="toolbar-actions">
-            <span class="muted gratitude-count" id="gratitude-status" role="status" aria-live="polite">${notes.length} ${notes.length === 1 ? 'note' : 'notes'}</span>
-            <button class="cta-outline" id="random-gratitude-btn" type="button">${DICE_SVG}<span>Random pick</span></button>
+        <div class="notebook-spine">
+          <div class="hero-statement">
+            <h1>Gratitude</h1>
           </div>
+          <div class="notebook-toolbar">
+            <p class="lede">Every weekday, I write down three small things that brought me joy.</p>
+            <div class="toolbar-actions">
+              <button class="cta-outline" id="random-gratitude-btn" type="button">${DICE_SVG}<span>Random pick</span></button>
+            </div>
+          </div>
+          <div class="tally-band" aria-label="${totalCountLabel} gratitude tally">
+            <div class="tally-meta">
+              <span>${totalCountLabel} · ${rangeLabel}</span>
+              <span class="tally-preview" id="tally-preview"><span class="tally-hint-desktop">Click any mark to jump</span><span class="tally-hint-touch">Tap a month to jump</span></span>
+            </div>
+            <div class="tally-strip">${tallyGroups}</div>
+          </div>
+          <span class="visually-hidden gratitude-count" id="gratitude-status" role="status" aria-live="polite">${totalCountLabel}</span>
+          <span class="visually-hidden" id="copy-status" role="status" aria-live="polite"></span>
         </div>
       </div>
     </section>
 
-    <section class="chapter-plate plate-1">
+    <section class="chapter-plate plate-1 plate-notebook-body">
       <div class="plate-inner">
-        <div class="reading-column" id="gratitude-list" aria-label="Gratitude notes, latest first">
-          ${noteMarkup}
+        <div class="notebook-spine">
+          <div class="reading-column" id="gratitude-list" data-notebook="true" aria-label="Gratitude notes, latest first">
+            ${chapterMarkup}
+          </div>
         </div>
       </div>
     </section>
@@ -279,19 +370,6 @@ const html = `<!DOCTYPE html>
       </nav>
     </div>
   </footer>
-  <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      window.initChaptersSpotlight?.({
-        containerSelector: '#gratitude-list',
-        itemSelector: 'article.gratitude-entry',
-        triggerSelector: '#random-gratitude-btn',
-        statusSelector: '#gratitude-status',
-        againLabel: 'Random again',
-        getCountLabel: (n) => n === 1 ? '1 note' : n + ' notes',
-        getPickLabel: (el) => (el.querySelector('h2')?.textContent?.trim() || 'Note') + ' selected'
-      });
-    });
-  </script>
 </body>
 </html>
 `;

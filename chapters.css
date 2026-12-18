@@ -2100,11 +2100,11 @@ form[data-note-state="success"] .coaching-note-status {
 .spotlight-container.has-spotlight {
   padding-bottom: 4.5rem;
 }
-.spotlight-container.is-focus-active > .spotlight-item {
+.spotlight-container.is-focus-active .spotlight-item {
   opacity: 0.22;
   transition: opacity 240ms var(--ease), border-color 220ms var(--ease), background-color 220ms var(--ease);
 }
-.spotlight-container.is-focus-active > .spotlight-item.is-spotlight {
+.spotlight-container.is-focus-active .spotlight-item.is-spotlight {
   opacity: 1;
 }
 
@@ -2538,6 +2538,357 @@ form[data-note-state="success"] .coaching-note-status {
     transition-property: opacity, color, background-color, border-color;
   }
   .is-rolling svg {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Gratitude Pocket Notebook (Centered Spine, 5-Weekday Tally, Monthly Chapters)
+   ========================================================================== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.notebook-spine {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.plate-hero--notebook {
+  padding-top: clamp(2.1rem, 4vw, 3.1rem);
+  padding-bottom: clamp(1.9rem, 3.4vw, 2.5rem);
+}
+
+.plate-hero--notebook .hero-statement {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0.75rem;
+}
+
+.plate-notebook-body {
+  padding-top: clamp(2.4rem, 4.5vw, 3.4rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+.notebook-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.notebook-toolbar .lede {
+  margin: 0;
+  flex: 1 1 auto;
+  max-width: 40ch;
+}
+
+.notebook-toolbar .toolbar-actions {
+  flex-shrink: 0;
+}
+
+.tally-band {
+  margin-top: 1.65rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.tally-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tally-preview {
+  color: var(--fg);
+  min-height: 1.2em;
+}
+
+.tally-hint-touch {
+  display: none;
+}
+
+.tally-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  align-items: flex-end;
+}
+
+.tally-month {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tally-month-lbl {
+  font-size: 0.7rem;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  align-self: flex-start;
+  padding-bottom: 1px;
+  border-bottom: 1px solid transparent;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.tally-month-lbl:hover,
+.tally-month-lbl:focus-visible {
+  color: var(--fg);
+  border-bottom-color: var(--fg);
+}
+
+.tally-grid {
+  display: grid;
+  grid-template-rows: repeat(5, 8px);
+  grid-auto-flow: column;
+  grid-auto-columns: 8px;
+  gap: 4px;
+}
+
+.tally-cell {
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  width: 8px;
+  height: 8px;
+  background: rgba(242, 242, 240, 0.34);
+  border: none;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), transform 140ms var(--ease);
+}
+
+.tally-cell:hover,
+.tally-cell.is-current {
+  background: var(--fg);
+  transform: scale(1.3);
+}
+
+.tally-cell:focus-visible {
+  background: var(--fg);
+  outline: 1.5px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.notebook-spine .reading-column {
+  max-width: none;
+}
+
+.month-chapter {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.month-chapter + .month-chapter {
+  margin-top: clamp(3.5rem, 5.5vw, 4.75rem);
+}
+
+.month-chapter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--hairline-strong);
+  transition: opacity 240ms var(--ease), border-color 220ms var(--ease);
+}
+
+.month-chapter-head h2 {
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  margin: 0;
+}
+
+.month-chapter .gratitude-entry {
+  padding: 1.65rem 0;
+  border: 1px solid transparent;
+  border-bottom-color: transparent;
+  transition: opacity 240ms var(--ease), background-color 220ms var(--ease), border-color 220ms var(--ease);
+}
+
+.month-chapter .gratitude-entry:first-child {
+  border-top-color: transparent;
+}
+
+.month-chapter .gratitude-entry + .gratitude-entry {
+  border-top-color: var(--hairline);
+}
+
+.month-chapter .gratitude-entry:last-child {
+  padding-bottom: 0;
+}
+
+.spotlight-container.is-focus-active .month-chapter-head {
+  opacity: 0.24;
+}
+
+.spotlight-container.is-focus-active .month-chapter:has(.is-spotlight) .month-chapter-head {
+  opacity: 0.78;
+}
+
+.month-chapter .gratitude-entry.is-spotlight {
+  background: var(--plane-2);
+  border-color: var(--fg);
+  padding: 1.65rem 1.35rem;
+  margin-inline: -1.35rem;
+}
+
+.month-chapter .gratitude-entry.is-spotlight + .gratitude-entry {
+  border-top-color: transparent;
+}
+
+.month-chapter-head:has(+ .gratitude-entry.is-spotlight) {
+  border-bottom-color: transparent;
+}
+
+.month-chapter .gratitude-head {
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.month-chapter .gratitude-head time {
+  white-space: nowrap;
+}
+
+.gratitude-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.month-chapter .gratitude-head h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.note-permalink-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0;
+  margin: -0.35rem 0;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  text-align: left;
+}
+
+.copy-cue {
+  color: var(--fg-muted);
+  opacity: 0;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 150ms var(--ease), color 150ms var(--ease);
+}
+
+.note-permalink-btn:hover .copy-cue,
+.note-permalink-btn:focus-visible .copy-cue {
+  opacity: 1;
+  color: var(--fg-soft);
+}
+
+.copied-pill {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--plane-0);
+  background: var(--fg);
+  padding: 0.1rem 0.42rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease);
+}
+
+.copied-pill.is-shown {
+  opacity: 1;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .tally-hint-desktop { display: none; }
+  .tally-hint-touch { display: inline; }
+  .tally-month {
+    padding: 0.4rem 0.55rem 0.5rem;
+    border: 1px solid var(--hairline);
+    min-height: 44px;
+  }
+  .tally-month-lbl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .tally-cell {
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .plate-hero.plate-hero--notebook {
+    padding-top: 1.75rem;
+    padding-bottom: 1.85rem;
+  }
+  .plate-notebook-body {
+    padding-top: 2.1rem;
+    padding-bottom: 3rem;
+  }
+  .notebook-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .tally-meta {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+  .tally-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+  .tally-month {
+    padding: 0.45rem 0.6rem 0.55rem;
+  }
+  .tally-grid {
+    grid-template-rows: repeat(5, 7px);
+    grid-auto-columns: 7px;
+    gap: 3px;
+  }
+  .tally-cell {
+    width: 7px;
+    height: 7px;
+  }
+  .month-chapter .gratitude-entry.is-spotlight {
+    padding: 1.5rem 0.85rem;
+    margin-inline: -0.85rem;
+  }
+  .copy-cue {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally-cell,
+  .tally-cell:hover,
+  .tally-cell.is-current {
+    transition-property: background-color, border-color;
     transform: none;
   }
 }

@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/chapters.css?v=4">
-  <script src="/chapters.js?v=4" defer></script>
+  <link rel="stylesheet" href="/chapters.css?v=5">
+  <script src="/chapters.js?v=5" defer></script>
   <script src="site-analytics.js?v=2" defer></script>
 </head>
 <body>
@@ -61,27 +61,46 @@
   </header>
 
   <main id="main-content">
-    <section class="chapter-plate plate-0 plate-hero plate-hero--compact">
+    <section class="chapter-plate plate-0 plate-hero plate-hero--compact plate-hero--notebook">
       <div class="plate-inner">
-        <div class="hero-statement">
-          <h1>Gratitude</h1>
-        </div>
-        <div class="toolbar-row toolbar-row--flush">
-          <p class="lede">Every weekday, I write down three small things that brought me joy.</p>
-          <div class="toolbar-actions">
-            <span class="muted gratitude-count" id="gratitude-status" role="status" aria-live="polite">120 notes</span>
-            <button class="cta-outline" id="random-gratitude-btn" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14"/><circle cx="7" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg><span>Random pick</span></button>
+        <div class="notebook-spine">
+          <div class="hero-statement">
+            <h1>Gratitude</h1>
           </div>
+          <div class="notebook-toolbar">
+            <p class="lede">Every weekday, I write down three small things that brought me joy.</p>
+            <div class="toolbar-actions">
+              <button class="cta-outline" id="random-gratitude-btn" type="button"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="3" y="3" width="14" height="14"/><circle cx="7" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg><span>Random pick</span></button>
+            </div>
+          </div>
+          <div class="tally-band" aria-label="120 notes gratitude tally">
+            <div class="tally-meta">
+              <span>120 notes · Jul–Dec 2026</span>
+              <span class="tally-preview" id="tally-preview"><span class="tally-hint-desktop">Click any mark to jump</span><span class="tally-hint-touch">Tap a month to jump</span></span>
+            </div>
+            <div class="tally-strip"><div class="tally-month"><a class="tally-month-lbl" href="#month-2026-07" aria-label="Jump to July 2026 (18 notes)">Jul</a><div class="tally-grid" role="group" aria-label="July 2026"><button class="tally-cell" type="button" tabindex="0" data-note-number="1" data-label="#1 · 8 Jul" aria-label="Jump to Gratitude note #1, 8 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="2" data-label="#2 · 9 Jul" aria-label="Jump to Gratitude note #2, 9 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="3" data-label="#3 · 10 Jul" aria-label="Jump to Gratitude note #3, 10 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="4" data-label="#4 · 13 Jul" aria-label="Jump to Gratitude note #4, 13 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="5" data-label="#5 · 14 Jul" aria-label="Jump to Gratitude note #5, 14 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="6" data-label="#6 · 15 Jul" aria-label="Jump to Gratitude note #6, 15 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="7" data-label="#7 · 16 Jul" aria-label="Jump to Gratitude note #7, 16 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="8" data-label="#8 · 17 Jul" aria-label="Jump to Gratitude note #8, 17 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="9" data-label="#9 · 20 Jul" aria-label="Jump to Gratitude note #9, 20 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="10" data-label="#10 · 21 Jul" aria-label="Jump to Gratitude note #10, 21 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="11" data-label="#11 · 22 Jul" aria-label="Jump to Gratitude note #11, 22 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="12" data-label="#12 · 23 Jul" aria-label="Jump to Gratitude note #12, 23 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="13" data-label="#13 · 24 Jul" aria-label="Jump to Gratitude note #13, 24 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="14" data-label="#14 · 27 Jul" aria-label="Jump to Gratitude note #14, 27 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="15" data-label="#15 · 28 Jul" aria-label="Jump to Gratitude note #15, 28 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="16" data-label="#16 · 29 Jul" aria-label="Jump to Gratitude note #16, 29 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="17" data-label="#17 · 30 Jul" aria-label="Jump to Gratitude note #17, 30 July 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="18" data-label="#18 · 31 Jul" aria-label="Jump to Gratitude note #18, 31 July 2026"></button></div></div><div class="tally-month"><a class="tally-month-lbl" href="#month-2026-08" aria-label="Jump to August 2026 (20 notes)">Aug</a><div class="tally-grid" role="group" aria-label="August 2026"><button class="tally-cell" type="button" tabindex="-1" data-note-number="19" data-label="#19 · 3 Aug" aria-label="Jump to Gratitude note #19, 3 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="20" data-label="#20 · 4 Aug" aria-label="Jump to Gratitude note #20, 4 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="21" data-label="#21 · 5 Aug" aria-label="Jump to Gratitude note #21, 5 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="22" data-label="#22 · 6 Aug" aria-label="Jump to Gratitude note #22, 6 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="23" data-label="#23 · 7 Aug" aria-label="Jump to Gratitude note #23, 7 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="24" data-label="#24 · 11 Aug" aria-label="Jump to Gratitude note #24, 11 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="25" data-label="#25 · 12 Aug" aria-label="Jump to Gratitude note #25, 12 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="26" data-label="#26 · 13 Aug" aria-label="Jump to Gratitude note #26, 13 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="27" data-label="#27 · 14 Aug" aria-label="Jump to Gratitude note #27, 14 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="28" data-label="#28 · 17 Aug" aria-label="Jump to Gratitude note #28, 17 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="29" data-label="#29 · 18 Aug" aria-label="Jump to Gratitude note #29, 18 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="30" data-label="#30 · 19 Aug" aria-label="Jump to Gratitude note #30, 19 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="31" data-label="#31 · 20 Aug" aria-label="Jump to Gratitude note #31, 20 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="32" data-label="#32 · 21 Aug" aria-label="Jump to Gratitude note #32, 21 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="33" data-label="#33 · 24 Aug" aria-label="Jump to Gratitude note #33, 24 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="34" data-label="#34 · 25 Aug" aria-label="Jump to Gratitude note #34, 25 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="35" data-label="#35 · 26 Aug" aria-label="Jump to Gratitude note #35, 26 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="36" data-label="#36 · 27 Aug" aria-label="Jump to Gratitude note #36, 27 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="37" data-label="#37 · 28 Aug" aria-label="Jump to Gratitude note #37, 28 August 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="38" data-label="#38 · 31 Aug" aria-label="Jump to Gratitude note #38, 31 August 2026"></button></div></div><div class="tally-month"><a class="tally-month-lbl" href="#month-2026-09" aria-label="Jump to September 2026 (26 notes)">Sept</a><div class="tally-grid" role="group" aria-label="September 2026"><button class="tally-cell" type="button" tabindex="-1" data-note-number="39" data-label="#39 · 1 Sept" aria-label="Jump to Gratitude note #39, 1 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="40" data-label="#40 · 2 Sept" aria-label="Jump to Gratitude note #40, 2 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="41" data-label="#41 · 3 Sept" aria-label="Jump to Gratitude note #41, 3 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="42" data-label="#42 · 4 Sept" aria-label="Jump to Gratitude note #42, 4 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="43" data-label="#43 · 5 Sept" aria-label="Jump to Gratitude note #43, 5 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="44" data-label="#44 · 6 Sept" aria-label="Jump to Gratitude note #44, 6 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="45" data-label="#45 · 7 Sept" aria-label="Jump to Gratitude note #45, 7 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="46" data-label="#46 · 8 Sept" aria-label="Jump to Gratitude note #46, 8 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="47" data-label="#47 · 9 Sept" aria-label="Jump to Gratitude note #47, 9 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="48" data-label="#48 · 10 Sept" aria-label="Jump to Gratitude note #48, 10 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="49" data-label="#49 · 11 Sept" aria-label="Jump to Gratitude note #49, 11 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="50" data-label="#50 · 12 Sept" aria-label="Jump to Gratitude note #50, 12 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="51" data-label="#51 · 13 Sept" aria-label="Jump to Gratitude note #51, 13 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="52" data-label="#52 · 14 Sept" aria-label="Jump to Gratitude note #52, 14 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="53" data-label="#53 · 15 Sept" aria-label="Jump to Gratitude note #53, 15 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="54" data-label="#54 · 16 Sept" aria-label="Jump to Gratitude note #54, 16 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="55" data-label="#55 · 17 Sept" aria-label="Jump to Gratitude note #55, 17 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="56" data-label="#56 · 18 Sept" aria-label="Jump to Gratitude note #56, 18 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="57" data-label="#57 · 21 Sept" aria-label="Jump to Gratitude note #57, 21 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="58" data-label="#58 · 22 Sept" aria-label="Jump to Gratitude note #58, 22 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="59" data-label="#59 · 23 Sept" aria-label="Jump to Gratitude note #59, 23 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="60" data-label="#60 · 24 Sept" aria-label="Jump to Gratitude note #60, 24 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="61" data-label="#61 · 25 Sept" aria-label="Jump to Gratitude note #61, 25 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="62" data-label="#62 · 28 Sept" aria-label="Jump to Gratitude note #62, 28 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="63" data-label="#63 · 29 Sept" aria-label="Jump to Gratitude note #63, 29 September 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="64" data-label="#64 · 30 Sept" aria-label="Jump to Gratitude note #64, 30 September 2026"></button></div></div><div class="tally-month"><a class="tally-month-lbl" href="#month-2026-10" aria-label="Jump to October 2026 (21 notes)">Oct</a><div class="tally-grid" role="group" aria-label="October 2026"><button class="tally-cell" type="button" tabindex="-1" data-note-number="65" data-label="#65 · 1 Oct" aria-label="Jump to Gratitude note #65, 1 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="66" data-label="#66 · 2 Oct" aria-label="Jump to Gratitude note #66, 2 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="67" data-label="#67 · 5 Oct" aria-label="Jump to Gratitude note #67, 5 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="68" data-label="#68 · 7 Oct" aria-label="Jump to Gratitude note #68, 7 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="69" data-label="#69 · 8 Oct" aria-label="Jump to Gratitude note #69, 8 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="70" data-label="#70 · 9 Oct" aria-label="Jump to Gratitude note #70, 9 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="71" data-label="#71 · 12 Oct" aria-label="Jump to Gratitude note #71, 12 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="72" data-label="#72 · 13 Oct" aria-label="Jump to Gratitude note #72, 13 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="73" data-label="#73 · 14 Oct" aria-label="Jump to Gratitude note #73, 14 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="74" data-label="#74 · 15 Oct" aria-label="Jump to Gratitude note #74, 15 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="75" data-label="#75 · 16 Oct" aria-label="Jump to Gratitude note #75, 16 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="76" data-label="#76 · 19 Oct" aria-label="Jump to Gratitude note #76, 19 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="77" data-label="#77 · 20 Oct" aria-label="Jump to Gratitude note #77, 20 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="78" data-label="#78 · 21 Oct" aria-label="Jump to Gratitude note #78, 21 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="79" data-label="#79 · 22 Oct" aria-label="Jump to Gratitude note #79, 22 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="80" data-label="#80 · 23 Oct" aria-label="Jump to Gratitude note #80, 23 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="81" data-label="#81 · 26 Oct" aria-label="Jump to Gratitude note #81, 26 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="82" data-label="#82 · 27 Oct" aria-label="Jump to Gratitude note #82, 27 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="83" data-label="#83 · 28 Oct" aria-label="Jump to Gratitude note #83, 28 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="84" data-label="#84 · 29 Oct" aria-label="Jump to Gratitude note #84, 29 October 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="85" data-label="#85 · 30 Oct" aria-label="Jump to Gratitude note #85, 30 October 2026"></button></div></div><div class="tally-month"><a class="tally-month-lbl" href="#month-2026-11" aria-label="Jump to November 2026 (21 notes)">Nov</a><div class="tally-grid" role="group" aria-label="November 2026"><button class="tally-cell" type="button" tabindex="-1" data-note-number="86" data-label="#86 · 2 Nov" aria-label="Jump to Gratitude note #86, 2 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="87" data-label="#87 · 3 Nov" aria-label="Jump to Gratitude note #87, 3 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="88" data-label="#88 · 4 Nov" aria-label="Jump to Gratitude note #88, 4 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="89" data-label="#89 · 5 Nov" aria-label="Jump to Gratitude note #89, 5 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="90" data-label="#90 · 6 Nov" aria-label="Jump to Gratitude note #90, 6 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="91" data-label="#91 · 9 Nov" aria-label="Jump to Gratitude note #91, 9 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="92" data-label="#92 · 10 Nov" aria-label="Jump to Gratitude note #92, 10 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="93" data-label="#93 · 11 Nov" aria-label="Jump to Gratitude note #93, 11 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="94" data-label="#94 · 12 Nov" aria-label="Jump to Gratitude note #94, 12 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="95" data-label="#95 · 13 Nov" aria-label="Jump to Gratitude note #95, 13 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="96" data-label="#96 · 16 Nov" aria-label="Jump to Gratitude note #96, 16 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="97" data-label="#97 · 17 Nov" aria-label="Jump to Gratitude note #97, 17 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="98" data-label="#98 · 18 Nov" aria-label="Jump to Gratitude note #98, 18 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="99" data-label="#99 · 19 Nov" aria-label="Jump to Gratitude note #99, 19 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="100" data-label="#100 · 19 Nov" aria-label="Jump to Gratitude note #100, 19 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="101" data-label="#101 · 23 Nov" aria-label="Jump to Gratitude note #101, 23 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="102" data-label="#102 · 24 Nov" aria-label="Jump to Gratitude note #102, 24 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="103" data-label="#103 · 25 Nov" aria-label="Jump to Gratitude note #103, 25 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="104" data-label="#104 · 26 Nov" aria-label="Jump to Gratitude note #104, 26 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="105" data-label="#105 · 27 Nov" aria-label="Jump to Gratitude note #105, 27 November 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="106" data-label="#106 · 30 Nov" aria-label="Jump to Gratitude note #106, 30 November 2026"></button></div></div><div class="tally-month"><a class="tally-month-lbl" href="#month-2026-12" aria-label="Jump to December 2026 (14 notes)">Dec</a><div class="tally-grid" role="group" aria-label="December 2026"><button class="tally-cell" type="button" tabindex="-1" data-note-number="107" data-label="#107 · 1 Dec" aria-label="Jump to Gratitude note #107, 1 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="108" data-label="#108 · 2 Dec" aria-label="Jump to Gratitude note #108, 2 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="109" data-label="#109 · 3 Dec" aria-label="Jump to Gratitude note #109, 3 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="110" data-label="#110 · 4 Dec" aria-label="Jump to Gratitude note #110, 4 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="111" data-label="#111 · 7 Dec" aria-label="Jump to Gratitude note #111, 7 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="112" data-label="#112 · 8 Dec" aria-label="Jump to Gratitude note #112, 8 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="113" data-label="#113 · 9 Dec" aria-label="Jump to Gratitude note #113, 9 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="114" data-label="#114 · 10 Dec" aria-label="Jump to Gratitude note #114, 10 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="115" data-label="#115 · 11 Dec" aria-label="Jump to Gratitude note #115, 11 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="116" data-label="#116 · 14 Dec" aria-label="Jump to Gratitude note #116, 14 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="117" data-label="#117 · 15 Dec" aria-label="Jump to Gratitude note #117, 15 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="118" data-label="#118 · 16 Dec" aria-label="Jump to Gratitude note #118, 16 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="119" data-label="#119 · 17 Dec" aria-label="Jump to Gratitude note #119, 17 December 2026"></button><button class="tally-cell" type="button" tabindex="-1" data-note-number="120" data-label="#120 · 18 Dec" aria-label="Jump to Gratitude note #120, 18 December 2026"></button></div></div></div>
+          </div>
+          <span class="visually-hidden gratitude-count" id="gratitude-status" role="status" aria-live="polite">120 notes</span>
+          <span class="visually-hidden" id="copy-status" role="status" aria-live="polite"></span>
         </div>
       </div>
     </section>
 
-    <section class="chapter-plate plate-1">
+    <section class="chapter-plate plate-1 plate-notebook-body">
       <div class="plate-inner">
-        <div class="reading-column" id="gratitude-list" aria-label="Gratitude notes, latest first">
+        <div class="notebook-spine">
+          <div class="reading-column" id="gratitude-list" data-notebook="true" aria-label="Gratitude notes, latest first">
+            <section class="month-chapter" id="month-2026-12" aria-labelledby="heading-2026-12">
+          <div class="month-chapter-head">
+            <h2 id="heading-2026-12">December 2026</h2>
+            <span class="muted tabular">14 notes</span>
+          </div>
           <article class="gratitude-note gratitude-entry prose" id="note-120" data-note-number="120" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #120</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="120" aria-label="Copy link to Gratitude note #120">Gratitude note #120<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-18">18 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -92,7 +111,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-119" data-note-number="119" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #119</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="119" aria-label="Copy link to Gratitude note #119">Gratitude note #119<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-17">17 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -103,7 +125,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-118" data-note-number="118" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #118</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="118" aria-label="Copy link to Gratitude note #118">Gratitude note #118<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-16">16 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -114,7 +139,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-117" data-note-number="117" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #117</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="117" aria-label="Copy link to Gratitude note #117">Gratitude note #117<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-15">15 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -125,7 +153,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-116" data-note-number="116" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #116</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="116" aria-label="Copy link to Gratitude note #116">Gratitude note #116<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-14">14 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -136,7 +167,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-115" data-note-number="115" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #115</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="115" aria-label="Copy link to Gratitude note #115">Gratitude note #115<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-11">11 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -147,7 +181,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-114" data-note-number="114" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #114</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="114" aria-label="Copy link to Gratitude note #114">Gratitude note #114<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-10">10 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -158,7 +195,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-113" data-note-number="113" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #113</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="113" aria-label="Copy link to Gratitude note #113">Gratitude note #113<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-09">9 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -169,7 +209,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-112" data-note-number="112" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #112</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="112" aria-label="Copy link to Gratitude note #112">Gratitude note #112<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-08">8 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -180,7 +223,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-111" data-note-number="111" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #111</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="111" aria-label="Copy link to Gratitude note #111">Gratitude note #111<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-07">7 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -191,7 +237,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-110" data-note-number="110" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #110</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="110" aria-label="Copy link to Gratitude note #110">Gratitude note #110<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-04">4 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -202,7 +251,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-109" data-note-number="109" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #109</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="109" aria-label="Copy link to Gratitude note #109">Gratitude note #109<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-03">3 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -213,7 +265,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-108" data-note-number="108" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #108</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="108" aria-label="Copy link to Gratitude note #108">Gratitude note #108<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-02">2 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -224,7 +279,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-107" data-note-number="107" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #107</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="107" aria-label="Copy link to Gratitude note #107">Gratitude note #107<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-12-01">1 December 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -233,9 +291,18 @@
             <li><div>Had one of the best dinners yet at Taverna by The Tokyo Restaurant. So yummy.</div></li>
           </ol>
         </article>
-<article class="gratitude-note gratitude-entry prose" id="note-106" data-note-number="106" tabindex="-1">
+        </section>
+<section class="month-chapter" id="month-2026-11" aria-labelledby="heading-2026-11">
+          <div class="month-chapter-head">
+            <h2 id="heading-2026-11">November 2026</h2>
+            <span class="muted tabular">21 notes</span>
+          </div>
+          <article class="gratitude-note gratitude-entry prose" id="note-106" data-note-number="106" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #106</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="106" aria-label="Copy link to Gratitude note #106">Gratitude note #106<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-30">30 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -246,7 +313,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-105" data-note-number="105" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #105</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="105" aria-label="Copy link to Gratitude note #105">Gratitude note #105<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-27">27 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -257,7 +327,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-104" data-note-number="104" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #104</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="104" aria-label="Copy link to Gratitude note #104">Gratitude note #104<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-26">26 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -268,7 +341,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-103" data-note-number="103" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #103</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="103" aria-label="Copy link to Gratitude note #103">Gratitude note #103<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-25">25 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -279,7 +355,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-102" data-note-number="102" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #102</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="102" aria-label="Copy link to Gratitude note #102">Gratitude note #102<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-24">24 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -290,7 +369,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-101" data-note-number="101" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #101</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="101" aria-label="Copy link to Gratitude note #101">Gratitude note #101<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-23">23 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -301,7 +383,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-100" data-note-number="100" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #100</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="100" aria-label="Copy link to Gratitude note #100">Gratitude note #100<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-19">19 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -312,7 +397,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-99" data-note-number="99" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #99</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="99" aria-label="Copy link to Gratitude note #99">Gratitude note #99<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-19">19 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -323,7 +411,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-98" data-note-number="98" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #98</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="98" aria-label="Copy link to Gratitude note #98">Gratitude note #98<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-18">18 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -334,7 +425,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-97" data-note-number="97" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #97</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="97" aria-label="Copy link to Gratitude note #97">Gratitude note #97<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-17">17 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -345,7 +439,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-96" data-note-number="96" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #96</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="96" aria-label="Copy link to Gratitude note #96">Gratitude note #96<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-16">16 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -356,7 +453,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-95" data-note-number="95" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #95</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="95" aria-label="Copy link to Gratitude note #95">Gratitude note #95<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-13">13 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -367,7 +467,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-94" data-note-number="94" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #94</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="94" aria-label="Copy link to Gratitude note #94">Gratitude note #94<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-12">12 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -378,7 +481,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-93" data-note-number="93" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #93</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="93" aria-label="Copy link to Gratitude note #93">Gratitude note #93<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-11">11 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -389,7 +495,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-92" data-note-number="92" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #92</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="92" aria-label="Copy link to Gratitude note #92">Gratitude note #92<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-10">10 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -400,7 +509,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-91" data-note-number="91" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #91</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="91" aria-label="Copy link to Gratitude note #91">Gratitude note #91<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-09">9 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -411,7 +523,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-90" data-note-number="90" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #90</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="90" aria-label="Copy link to Gratitude note #90">Gratitude note #90<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-06">6 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -422,7 +537,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-89" data-note-number="89" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #89</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="89" aria-label="Copy link to Gratitude note #89">Gratitude note #89<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-05">5 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -433,7 +551,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-88" data-note-number="88" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #88</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="88" aria-label="Copy link to Gratitude note #88">Gratitude note #88<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-04">4 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -444,7 +565,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-87" data-note-number="87" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #87</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="87" aria-label="Copy link to Gratitude note #87">Gratitude note #87<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-03">3 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -455,7 +579,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-86" data-note-number="86" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #86</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="86" aria-label="Copy link to Gratitude note #86">Gratitude note #86<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-11-02">2 November 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -464,9 +591,18 @@
             <li><div>Thankful that we persisted on TickerTown. We learned so much!</div></li>
           </ol>
         </article>
-<article class="gratitude-note gratitude-entry prose" id="note-85" data-note-number="85" tabindex="-1">
+        </section>
+<section class="month-chapter" id="month-2026-10" aria-labelledby="heading-2026-10">
+          <div class="month-chapter-head">
+            <h2 id="heading-2026-10">October 2026</h2>
+            <span class="muted tabular">21 notes</span>
+          </div>
+          <article class="gratitude-note gratitude-entry prose" id="note-85" data-note-number="85" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #85</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="85" aria-label="Copy link to Gratitude note #85">Gratitude note #85<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-30">30 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -477,7 +613,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-84" data-note-number="84" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #84</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="84" aria-label="Copy link to Gratitude note #84">Gratitude note #84<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-29">29 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -488,7 +627,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-83" data-note-number="83" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #83</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="83" aria-label="Copy link to Gratitude note #83">Gratitude note #83<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-28">28 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -499,7 +641,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-82" data-note-number="82" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #82</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="82" aria-label="Copy link to Gratitude note #82">Gratitude note #82<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-27">27 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -510,7 +655,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-81" data-note-number="81" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #81</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="81" aria-label="Copy link to Gratitude note #81">Gratitude note #81<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-26">26 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -521,7 +669,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-80" data-note-number="80" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #80</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="80" aria-label="Copy link to Gratitude note #80">Gratitude note #80<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-23">23 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -532,7 +683,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-79" data-note-number="79" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #79</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="79" aria-label="Copy link to Gratitude note #79">Gratitude note #79<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-22">22 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -543,7 +697,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-78" data-note-number="78" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #78</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="78" aria-label="Copy link to Gratitude note #78">Gratitude note #78<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-21">21 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -554,7 +711,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-77" data-note-number="77" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #77</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="77" aria-label="Copy link to Gratitude note #77">Gratitude note #77<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-20">20 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -565,7 +725,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-76" data-note-number="76" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #76</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="76" aria-label="Copy link to Gratitude note #76">Gratitude note #76<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-19">19 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -576,7 +739,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-75" data-note-number="75" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #75</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="75" aria-label="Copy link to Gratitude note #75">Gratitude note #75<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-16">16 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -587,7 +753,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-74" data-note-number="74" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #74</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="74" aria-label="Copy link to Gratitude note #74">Gratitude note #74<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-15">15 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -598,7 +767,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-73" data-note-number="73" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #73</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="73" aria-label="Copy link to Gratitude note #73">Gratitude note #73<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-14">14 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -609,7 +781,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-72" data-note-number="72" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #72</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="72" aria-label="Copy link to Gratitude note #72">Gratitude note #72<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-13">13 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -620,7 +795,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-71" data-note-number="71" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #71</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="71" aria-label="Copy link to Gratitude note #71">Gratitude note #71<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-12">12 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -631,7 +809,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-70" data-note-number="70" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #70</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="70" aria-label="Copy link to Gratitude note #70">Gratitude note #70<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-09">9 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -642,7 +823,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-69" data-note-number="69" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #69</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="69" aria-label="Copy link to Gratitude note #69">Gratitude note #69<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-08">8 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -653,7 +837,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-68" data-note-number="68" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #68</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="68" aria-label="Copy link to Gratitude note #68">Gratitude note #68<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-07">7 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -664,7 +851,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-67" data-note-number="67" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #67</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="67" aria-label="Copy link to Gratitude note #67">Gratitude note #67<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-05">5 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -675,7 +865,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-66" data-note-number="66" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #66</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="66" aria-label="Copy link to Gratitude note #66">Gratitude note #66<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-02">2 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -686,7 +879,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-65" data-note-number="65" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #65</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="65" aria-label="Copy link to Gratitude note #65">Gratitude note #65<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-10-01">1 October 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -695,9 +891,18 @@
             <li><div>The children were drawing on the whiteboard together and helping one another. No fights, just pure fun.</div></li>
           </ol>
         </article>
-<article class="gratitude-note gratitude-entry prose" id="note-64" data-note-number="64" tabindex="-1">
+        </section>
+<section class="month-chapter" id="month-2026-09" aria-labelledby="heading-2026-09">
+          <div class="month-chapter-head">
+            <h2 id="heading-2026-09">September 2026</h2>
+            <span class="muted tabular">26 notes</span>
+          </div>
+          <article class="gratitude-note gratitude-entry prose" id="note-64" data-note-number="64" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #64</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="64" aria-label="Copy link to Gratitude note #64">Gratitude note #64<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-30">30 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -708,7 +913,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-63" data-note-number="63" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #63</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="63" aria-label="Copy link to Gratitude note #63">Gratitude note #63<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-29">29 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -719,7 +927,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-62" data-note-number="62" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #62</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="62" aria-label="Copy link to Gratitude note #62">Gratitude note #62<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-28">28 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -730,7 +941,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-61" data-note-number="61" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #61</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="61" aria-label="Copy link to Gratitude note #61">Gratitude note #61<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-25">25 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -741,7 +955,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-60" data-note-number="60" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #60</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="60" aria-label="Copy link to Gratitude note #60">Gratitude note #60<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-24">24 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -752,7 +969,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-59" data-note-number="59" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #59</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="59" aria-label="Copy link to Gratitude note #59">Gratitude note #59<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-23">23 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -763,7 +983,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-58" data-note-number="58" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #58</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="58" aria-label="Copy link to Gratitude note #58">Gratitude note #58<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-22">22 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -774,7 +997,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-57" data-note-number="57" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #57</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="57" aria-label="Copy link to Gratitude note #57">Gratitude note #57<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-21">21 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -785,7 +1011,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-56" data-note-number="56" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #56</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="56" aria-label="Copy link to Gratitude note #56">Gratitude note #56<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-18">18 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -796,7 +1025,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-55" data-note-number="55" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #55</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="55" aria-label="Copy link to Gratitude note #55">Gratitude note #55<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-17">17 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -807,7 +1039,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-54" data-note-number="54" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #54</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="54" aria-label="Copy link to Gratitude note #54">Gratitude note #54<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-16">16 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -818,7 +1053,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-53" data-note-number="53" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #53</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="53" aria-label="Copy link to Gratitude note #53">Gratitude note #53<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-15">15 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -829,7 +1067,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-52" data-note-number="52" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #52</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="52" aria-label="Copy link to Gratitude note #52">Gratitude note #52<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-14">14 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -840,7 +1081,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-51" data-note-number="51" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #51</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="51" aria-label="Copy link to Gratitude note #51">Gratitude note #51<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-13">13 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -852,7 +1096,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-50" data-note-number="50" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #50</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="50" aria-label="Copy link to Gratitude note #50">Gratitude note #50<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-12">12 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -864,7 +1111,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-49" data-note-number="49" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #49</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="49" aria-label="Copy link to Gratitude note #49">Gratitude note #49<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-11">11 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -876,7 +1126,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-48" data-note-number="48" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #48</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="48" aria-label="Copy link to Gratitude note #48">Gratitude note #48<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-10">10 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -888,7 +1141,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-47" data-note-number="47" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #47</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="47" aria-label="Copy link to Gratitude note #47">Gratitude note #47<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-09">9 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -900,7 +1156,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-46" data-note-number="46" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #46</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="46" aria-label="Copy link to Gratitude note #46">Gratitude note #46<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-08">8 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -912,7 +1171,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-45" data-note-number="45" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #45</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="45" aria-label="Copy link to Gratitude note #45">Gratitude note #45<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-07">7 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -924,7 +1186,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-44" data-note-number="44" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #44</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="44" aria-label="Copy link to Gratitude note #44">Gratitude note #44<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-06">6 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -936,7 +1201,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-43" data-note-number="43" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #43</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="43" aria-label="Copy link to Gratitude note #43">Gratitude note #43<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-05">5 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -948,7 +1216,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-42" data-note-number="42" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #42</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="42" aria-label="Copy link to Gratitude note #42">Gratitude note #42<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-04">4 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -959,7 +1230,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-41" data-note-number="41" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #41</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="41" aria-label="Copy link to Gratitude note #41">Gratitude note #41<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-03">3 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -970,7 +1244,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-40" data-note-number="40" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #40</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="40" aria-label="Copy link to Gratitude note #40">Gratitude note #40<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-02">2 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -981,7 +1258,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-39" data-note-number="39" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #39</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="39" aria-label="Copy link to Gratitude note #39">Gratitude note #39<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-09-01">1 September 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -990,9 +1270,18 @@
             <li><div>Helped make a few connections last week. Grateful that people trust me enough to do that… hoping it pays off for everyone involved.</div></li>
           </ol>
         </article>
-<article class="gratitude-note gratitude-entry prose" id="note-38" data-note-number="38" tabindex="-1">
+        </section>
+<section class="month-chapter" id="month-2026-08" aria-labelledby="heading-2026-08">
+          <div class="month-chapter-head">
+            <h2 id="heading-2026-08">August 2026</h2>
+            <span class="muted tabular">20 notes</span>
+          </div>
+          <article class="gratitude-note gratitude-entry prose" id="note-38" data-note-number="38" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #38</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="38" aria-label="Copy link to Gratitude note #38">Gratitude note #38<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-31">31 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1004,7 +1293,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-37" data-note-number="37" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #37</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="37" aria-label="Copy link to Gratitude note #37">Gratitude note #37<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-28">28 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1015,7 +1307,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-36" data-note-number="36" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #36</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="36" aria-label="Copy link to Gratitude note #36">Gratitude note #36<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-27">27 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1026,7 +1321,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-35" data-note-number="35" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #35</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="35" aria-label="Copy link to Gratitude note #35">Gratitude note #35<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-26">26 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1037,7 +1335,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-34" data-note-number="34" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #34</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="34" aria-label="Copy link to Gratitude note #34">Gratitude note #34<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-25">25 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1048,7 +1349,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-33" data-note-number="33" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #33</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="33" aria-label="Copy link to Gratitude note #33">Gratitude note #33<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-24">24 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1059,7 +1363,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-32" data-note-number="32" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #32</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="32" aria-label="Copy link to Gratitude note #32">Gratitude note #32<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-21">21 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1070,7 +1377,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-31" data-note-number="31" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #31</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="31" aria-label="Copy link to Gratitude note #31">Gratitude note #31<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-20">20 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1081,7 +1391,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-30" data-note-number="30" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #30</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="30" aria-label="Copy link to Gratitude note #30">Gratitude note #30<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-19">19 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1092,7 +1405,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-29" data-note-number="29" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #29</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="29" aria-label="Copy link to Gratitude note #29">Gratitude note #29<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-18">18 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1103,7 +1419,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-28" data-note-number="28" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #28</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="28" aria-label="Copy link to Gratitude note #28">Gratitude note #28<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-17">17 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1114,7 +1433,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-27" data-note-number="27" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #27</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="27" aria-label="Copy link to Gratitude note #27">Gratitude note #27<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-14">14 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1125,7 +1447,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-26" data-note-number="26" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #26</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="26" aria-label="Copy link to Gratitude note #26">Gratitude note #26<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-13">13 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1136,7 +1461,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-25" data-note-number="25" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #25</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="25" aria-label="Copy link to Gratitude note #25">Gratitude note #25<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-12">12 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1147,7 +1475,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-24" data-note-number="24" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #24</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="24" aria-label="Copy link to Gratitude note #24">Gratitude note #24<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-11">11 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1158,7 +1489,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-23" data-note-number="23" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #23</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="23" aria-label="Copy link to Gratitude note #23">Gratitude note #23<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-07">7 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1170,7 +1504,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-22" data-note-number="22" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #22</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="22" aria-label="Copy link to Gratitude note #22">Gratitude note #22<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-06">6 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1182,7 +1519,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-21" data-note-number="21" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #21</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="21" aria-label="Copy link to Gratitude note #21">Gratitude note #21<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-05">5 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1194,7 +1534,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-20" data-note-number="20" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #20</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="20" aria-label="Copy link to Gratitude note #20">Gratitude note #20<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-04">4 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1206,7 +1549,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-19" data-note-number="19" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #19</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="19" aria-label="Copy link to Gratitude note #19">Gratitude note #19<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-08-03">3 August 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1216,9 +1562,18 @@
           </ol>
           <p class="gratitude-note-meta">What&#039;s yours?</p>
         </article>
-<article class="gratitude-note gratitude-entry prose" id="note-18" data-note-number="18" tabindex="-1">
+        </section>
+<section class="month-chapter" id="month-2026-07" aria-labelledby="heading-2026-07">
+          <div class="month-chapter-head">
+            <h2 id="heading-2026-07">July 2026</h2>
+            <span class="muted tabular">18 notes</span>
+          </div>
+          <article class="gratitude-note gratitude-entry prose" id="note-18" data-note-number="18" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #18</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="18" aria-label="Copy link to Gratitude note #18">Gratitude note #18<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-31">31 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1230,7 +1585,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-17" data-note-number="17" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #17</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="17" aria-label="Copy link to Gratitude note #17">Gratitude note #17<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-30">30 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1241,7 +1599,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-16" data-note-number="16" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #16</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="16" aria-label="Copy link to Gratitude note #16">Gratitude note #16<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-29">29 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1253,7 +1614,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-15" data-note-number="15" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #15</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="15" aria-label="Copy link to Gratitude note #15">Gratitude note #15<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-28">28 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1265,7 +1629,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-14" data-note-number="14" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #14</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="14" aria-label="Copy link to Gratitude note #14">Gratitude note #14<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-27">27 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1277,7 +1644,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-13" data-note-number="13" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #13</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="13" aria-label="Copy link to Gratitude note #13">Gratitude note #13<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-24">24 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1289,7 +1659,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-12" data-note-number="12" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #12</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="12" aria-label="Copy link to Gratitude note #12">Gratitude note #12<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-23">23 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1301,7 +1674,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-11" data-note-number="11" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #11</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="11" aria-label="Copy link to Gratitude note #11">Gratitude note #11<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-22">22 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1313,7 +1689,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-10" data-note-number="10" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #10</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="10" aria-label="Copy link to Gratitude note #10">Gratitude note #10<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-21">21 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1325,7 +1704,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-9" data-note-number="9" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #9</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="9" aria-label="Copy link to Gratitude note #9">Gratitude note #9<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-20">20 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1337,7 +1719,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-8" data-note-number="8" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #8</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="8" aria-label="Copy link to Gratitude note #8">Gratitude note #8<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-17">17 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1349,7 +1734,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-7" data-note-number="7" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #7</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="7" aria-label="Copy link to Gratitude note #7">Gratitude note #7<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-16">16 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1361,7 +1749,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-6" data-note-number="6" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #6</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="6" aria-label="Copy link to Gratitude note #6">Gratitude note #6<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-15">15 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1373,7 +1764,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-5" data-note-number="5" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #5</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="5" aria-label="Copy link to Gratitude note #5">Gratitude note #5<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-14">14 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1385,7 +1779,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-4" data-note-number="4" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #4</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="4" aria-label="Copy link to Gratitude note #4">Gratitude note #4<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-13">13 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1397,7 +1794,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-3" data-note-number="3" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #3</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="3" aria-label="Copy link to Gratitude note #3">Gratitude note #3<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-10">10 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1409,7 +1809,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-2" data-note-number="2" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #2</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="2" aria-label="Copy link to Gratitude note #2">Gratitude note #2<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-09">9 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1421,7 +1824,10 @@
         </article>
 <article class="gratitude-note gratitude-entry prose" id="note-1" data-note-number="1" tabindex="-1">
           <div class="gratitude-head">
-            <h2>Gratitude note #1</h2>
+            <div class="gratitude-title-wrap">
+              <h3><button class="note-permalink-btn" type="button" data-note-number="1" aria-label="Copy link to Gratitude note #1">Gratitude note #1<span class="copy-cue"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 11.5 11.5 8.5"/><path d="M11 6.5 12.6 4.9a3.2 3.2 0 1 1 4.5 4.5L15.5 11"/><path d="M9 13.5 7.4 15.1a3.2 3.2 0 1 1-4.5-4.5L4.5 9"/></svg></span></button></h3>
+              <span class="copied-pill" aria-hidden="true"></span>
+            </div>
             <time datetime="2026-07-08">8 July 2026</time>
           </div>
           <ol class="gratitude-items">
@@ -1431,6 +1837,8 @@
           </ol>
           <p class="gratitude-note-meta">What&#039;s yours?</p>
         </article>
+        </section>
+          </div>
         </div>
       </div>
     </section>
@@ -1452,18 +1860,5 @@
       </nav>
     </div>
   </footer>
-  <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      window.initChaptersSpotlight?.({
-        containerSelector: '#gratitude-list',
-        itemSelector: 'article.gratitude-entry',
-        triggerSelector: '#random-gratitude-btn',
-        statusSelector: '#gratitude-status',
-        againLabel: 'Random again',
-        getCountLabel: (n) => n === 1 ? '1 note' : n + ' notes',
-        getPickLabel: (el) => (el.querySelector('h2')?.textContent?.trim() || 'Note') + ' selected'
-      });
-    });
-  </script>
 </body>
 </html>

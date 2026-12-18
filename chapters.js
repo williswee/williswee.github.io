@@ -663,4 +663,112 @@
       window.location.href = pick;
     });
   }
+
+  // 9. Gratitude Pocket Notebook (5-weekday tally strip, roving tabindex, spotlight sync, permalink copy)
+  const gratitudeNotebookList = document.getElementById('gratitude-list');
+  if (gratitudeNotebookList && gratitudeNotebookList.dataset.notebook === 'true') {
+    const preview = document.getElementById('tally-preview');
+    const copyStatus = document.getElementById('copy-status');
+    const defaultPreviewHtml = preview ? preview.innerHTML : '';
+    const tallyCells = Array.from(document.querySelectorAll('.tally-cell'));
+    const cellByNoteId = new Map(tallyCells.map(c => ['note-' + c.dataset.noteNumber, c]));
+
+    function syncCurrentCell(noteId) {
+      tallyCells.forEach(c => c.classList.toggle('is-current', Boolean(noteId && ('note-' + c.dataset.noteNumber) === noteId)));
+      if (!preview) return;
+      const activeCell = noteId ? cellByNoteId.get(noteId) : null;
+      if (activeCell) preview.textContent = activeCell.dataset.label;
+      else preview.innerHTML = defaultPreviewHtml;
+    }
+
+    const spotlight = window.initChaptersSpotlight({
+      containerSelector: '#gratitude-list',
+      itemSelector: 'article.gratitude-entry',
+      triggerSelector: '#random-gratitude-btn',
+      statusSelector: '#gratitude-status',
+      againLabel: 'Random again',
+      getCountLabel: (n) => n === 1 ? '1 note' : n + ' notes',
+      getPickLabel: (el) => 'Gratitude note #' + (el.dataset.noteNumber || el.id.replace('note-', '')) + ' selected'
+    });
+
+    new MutationObserver(() => {
+      const active = gratitudeNotebookList.querySelector('article.gratitude-entry.is-spotlight');
+      syncCurrentCell(active ? active.id : null);
+    }).observe(gratitudeNotebookList, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+    tallyCells.forEach((cell, idx) => {
+      cell.addEventListener('mouseenter', () => { if (preview) preview.textContent = cell.dataset.label; });
+      cell.addEventListener('mouseleave', () => {
+        if (!preview) return;
+        const active = gratitudeNotebookList.querySelector('article.gratitude-entry.is-spotlight');
+        if (active && cellByNoteId.has(active.id)) preview.textContent = cellByNoteId.get(active.id).dataset.label;
+        else preview.innerHTML = defaultPreviewHtml;
+      });
+      cell.addEventListener('focus', () => { if (preview) preview.textContent = cell.dataset.label; });
+      cell.addEventListener('keydown', (e) => {
+        let next = null;
+        if (e.key === 'ArrowRight') next = Math.min(tallyCells.length - 1, idx + 5);
+        else if (e.key === 'ArrowLeft') next = Math.max(0, idx - 5);
+        else if (e.key === 'ArrowDown') next = Math.min(tallyCells.length - 1, idx + 1);
+        else if (e.key === 'ArrowUp') next = Math.max(0, idx - 1);
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tallyCells.length - 1;
+        if (next !== null && next !== idx) {
+          e.preventDefault();
+          tallyCells[idx].tabIndex = -1;
+          tallyCells[next].tabIndex = 0;
+          tallyCells[next].focus();
+        }
+      });
+      cell.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const target = document.getElementById('note-' + cell.dataset.noteNumber);
+        if (!target) return;
+        tallyCells.forEach(c => { c.tabIndex = -1; });
+        cell.tabIndex = 0;
+        spotlight?.spotlight(target, cell);
+      });
+    });
+
+    async function copyText(text) {
+      if (navigator.clipboard?.writeText) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (_) { return false; }
+    }
+
+    document.querySelectorAll('.note-permalink-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const num = btn.dataset.noteNumber;
+        const id = 'note-' + num;
+        const url = location.origin + location.pathname + '#' + id;
+        const ok = await copyText(url);
+        if (!ok) return;
+        const pill = btn.closest('.gratitude-title-wrap')?.querySelector('.copied-pill');
+        if (pill) {
+          clearTimeout(pill._t1);
+          clearTimeout(pill._t2);
+          pill.textContent = 'Copied';
+          pill.classList.add('is-shown');
+          if (copyStatus) copyStatus.textContent = 'Link copied for Gratitude note #' + num;
+          pill._t1 = setTimeout(() => {
+            pill.classList.remove('is-shown');
+            pill._t2 = setTimeout(() => { pill.textContent = ''; }, 200);
+          }, 1500);
+        }
+      });
+    });
+  }
 })();
