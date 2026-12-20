@@ -1269,3 +1269,13 @@ What's yours?
 2️⃣ Salmon rice and sushi for dinner. Yum. Also had a terrible lunch order, but the staff were kind enough to take feedback and refund it.
 
 3️⃣ Watched Harry Potter.
+
+## Gratitude note #121
+
+*2026-12-21*
+
+1️⃣ We fulfilled quite a lot of [@lil.miss.doodle](https://lilmissdoodle.com/) orders over the weekend. Pretty hectic, but happy that we shipped. Got into some discussion on what's considered "good quality" work and meeting customers.
+
+2️⃣ Aunt is back. The girls enjoy caring for her, and that's a good sign.
+
+3️⃣ Watched Harry Potter, and it seems like the kids are getting interested too.
