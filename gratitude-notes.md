@@ -1289,3 +1289,13 @@ What's yours?
 2️⃣ I really, really married the right person. I'm so effing lucky. Thank you for letting me meet her!!
 
 3️⃣ Good food makes me happy. Also, seeing people enjoy good buys and food makes me happy too. :)
+
+## Gratitude note #123
+
+*2026-12-23*
+
+1️⃣ Simple walk along the beach and park with my aunt, wife, and Kara. Glad that my aunt is much better.
+
+2️⃣ Did some Christmas present shopping. Annoying, but happy to bring joy to the kids.
+
+3️⃣ Great company hosting a friend over for dinner. We all had fun. The pumpkin cheesecake she baked was so yummy.
