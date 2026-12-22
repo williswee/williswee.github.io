@@ -1279,3 +1279,13 @@ What's yours?
 2️⃣ Aunt is back. The girls enjoy caring for her, and that's a good sign.
 
 3️⃣ Watched Harry Potter, and it seems like the kids are getting interested too.
+
+## Gratitude note #122
+
+*2026-12-22*
+
+1️⃣ Had a fun one-day road trip with a total of 7 of us in the car. Slightly messy, quite tiring as the driver, but loads of fun.
+
+2️⃣ I really, really married the right person. I'm so effing lucky. Thank you for letting me meet her!!
+
+3️⃣ Good food makes me happy. Also, seeing people enjoy good buys and food makes me happy too. :)
