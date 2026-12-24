@@ -1309,3 +1309,13 @@ What's yours?
 2️⃣ Explored the Enabling Village and admired the beautiful crafts created there.
 
 3️⃣ Spent time working on the family's Christmas party. It's hard work, but it brings joy to the children and fam. Worth it.
+
+## Gratitude note #125
+
+*2026-12-25*
+
+1️⃣ Had a tiring but fun Christmas party with family from both sides. It has become a yearly tradition with games, good food, and gifts. The kids had a blast, and it should be part of their core memories.
+
+2️⃣ Had kind neighbors who gave the girls a big Christmas balloon.
+
+3️⃣ We spent the morning shipping a few more art pieces. Just a few more to go to wrap up for the holidays. Gotta slow down on the art shop to prepare for school reopening.
