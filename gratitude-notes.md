@@ -1319,3 +1319,13 @@ What's yours?
 2️⃣ Had kind neighbors who gave the girls a big Christmas balloon.
 
 3️⃣ We spent the morning shipping a few more art pieces. Just a few more to go to wrap up for the holidays. Gotta slow down on the art shop to prepare for school reopening.
+
+## Gratitude note #126
+
+*2026-12-28*
+
+1️⃣ Had a lot of fun with the kids and the neighbor's kids. Impromptu cycling along ECP and gaming session. Great fun!
+
+2️⃣ Cooling Sunday, made it a very sleepy day. I love cold weather.
+
+3️⃣ I feel chill. A lot of unknowns ahead, but chill. Let's see what it brings.
