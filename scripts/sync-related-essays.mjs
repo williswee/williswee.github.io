@@ -12,7 +12,8 @@ const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 // Hub identifiers start with '/': '/coaching.html', '/work.html', '/guide.html', '/play'.
 export const relatedMap = {
     // Parenting, daughters, money & family
-    'lilmissdoodle2.html': ['lilmissdoodle.html', 'grasshopper.html', 'nomoney.html'],
+    'dlkletter.html': ['lilmissdoodle2.html', 'kinder.html', 'bestdad.html'],
+    'lilmissdoodle2.html': ['dlkletter.html', 'lilmissdoodle.html', 'grasshopper.html'],
     'lilmissdoodle.html': ['lilmissdoodle2.html', 'famplan.html', 'building-and-being-a-dad.html'],
     'boy-following-girls.html': ['bestdad.html', 'famplan.html', 'kinder.html'],
     'building-and-being-a-dad.html': ['bestdad.html', 'nowork.html', 'lilmissdoodle.html'],

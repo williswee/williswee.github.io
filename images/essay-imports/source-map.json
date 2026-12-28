@@ -1287,5 +1287,41 @@
         "bytes": 431032
       }
     ]
+  },
+  {
+    "page": "thoughts/dlkletter.html",
+    "source_url": "https://substack-post-media.s3.amazonaws.com/public/images/197fff0b-43b2-4b89-bb4f-f1558a379961_2688x1512.jpeg",
+    "original": "images/essay-imports/dlkletter-1-original-fa221bc9a7e2.jpg",
+    "original_bytes": 3739806,
+    "declared_before": [
+      1456,
+      819
+    ],
+    "verified": [
+      2688,
+      1512
+    ],
+    "variants": [
+      {
+        "width": 640,
+        "path": "../images/essay-imports/dlkletter-1-640-ea77fb243405.webp",
+        "bytes": 74344
+      },
+      {
+        "width": 960,
+        "path": "../images/essay-imports/dlkletter-1-960-3293cb0718e4.webp",
+        "bytes": 157218
+      },
+      {
+        "width": 1440,
+        "path": "../images/essay-imports/dlkletter-1-1440-e4364731d9e0.webp",
+        "bytes": 330044
+      },
+      {
+        "width": 2688,
+        "path": "../images/essay-imports/dlkletter-1-2688-13ba7042cbb3.webp",
+        "bytes": 1182956
+      }
+    ]
   }
 ]

@@ -6,7 +6,14 @@
     <atom:link href="https://williswee.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Essays by Willis Wee on customer discovery, building products, leadership, and life as a dad and husband, with lessons from Tech in Asia and beyond.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Dear DLK: Be kinder like your mom, and stay relentless</title>
+      <link>https://williswee.com/thoughts/dlkletter.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/dlkletter.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A letter to my three daughters.</description>
+    </item>
     <item>
       <title>I didn&apos;t know my daughter was losing sleep over our money</title>
       <link>https://williswee.com/thoughts/lilmissdoodle2.html</link>
@@ -61,7 +68,7 @@
       <link>https://williswee.com/thoughts/tickertown-launch.html</link>
       <guid isPermaLink="true">https://williswee.com/thoughts/tickertown-launch.html</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
-      <description>TickerTown is free to play.</description>
+      <description>Launch note for TickerTown, a pixel-art stock market simulator to choose a strategy, backtest on real market history, and practise with play money.</description>
     </item>
     <item>
       <title>How to choose a founder coach in Singapore</title>
