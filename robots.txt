@@ -1,5 +1,11 @@
 User-agent: *
 Allow: /
+Allow: /.well-known/
+Disallow: /.
 Disallow: /chix-run/source/
+Disallow: /scripts/
+Disallow: /orbit/source-changes/
+Disallow: /3d-floorplan/source-changes/
+Disallow: /*.md
 
 Sitemap: https://williswee.com/sitemap.xml
