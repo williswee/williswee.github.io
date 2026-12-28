@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Willis Wee — Writing</title>
+    <link>https://williswee.com/thoughts/</link>
+    <atom:link href="https://williswee.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Essays by Willis Wee on customer discovery, building products, leadership, and life as a dad and husband, with lessons from Tech in Asia and beyond.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>I didn&apos;t know my daughter was losing sleep over our money</title>
+      <link>https://williswee.com/thoughts/lilmissdoodle2.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/lilmissdoodle2.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>One question in the car told me more than I expected.</description>
+    </item>
+    <item>
+      <title>My 3 daughters started a drawing shop</title>
+      <link>https://williswee.com/thoughts/lilmissdoodle.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/lilmissdoodle.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>3 young cofounder artists, mommy as CFO/CHRO, and daddy as chief of staff.</description>
+    </item>
+    <item>
+      <title>Short-circuiting the negativity loop</title>
+      <link>https://williswee.com/thoughts/negativity.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/negativity.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What’s in my control now? And what’s out of my control?</description>
+    </item>
+    <item>
+      <title>The boy who kept following my girls</title>
+      <link>https://williswee.com/thoughts/boy-following-girls.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/boy-following-girls.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A 6-year-old kept following my girls, even after they turned him down.</description>
+    </item>
+    <item>
+      <title>We’re winding down TickerTown</title>
+      <link>https://williswee.com/thoughts/byebye-tickertown.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/byebye-tickertown.html</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Building the game was much more fun than running it afterwards.</description>
+    </item>
+    <item>
+      <title>Dear students and fresh grads</title>
+      <link>https://williswee.com/thoughts/young-people.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/young-people.html</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Enjoy this period of stress, suffering, and growth. Seize the chance.</description>
+    </item>
+    <item>
+      <title>Can I keep building and be an involved dad?</title>
+      <link>https://williswee.com/thoughts/building-and-being-a-dad.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/building-and-being-a-dad.html</guid>
+      <pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate>
+      <description>After launching TickerTown, Willis Wee considers what he can build in four days a week, up to four hours a day, while being an involved dad.</description>
+    </item>
+    <item>
+      <title>Arguably the most fun pixel-art stock market simulator</title>
+      <link>https://williswee.com/thoughts/tickertown-launch.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/tickertown-launch.html</guid>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
+      <description>TickerTown is free to play.</description>
+    </item>
+    <item>
+      <title>How to choose a founder coach in Singapore</title>
+      <link>https://williswee.com/thoughts/choosing-founder-coach.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/choosing-founder-coach.html</guid>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Questions to ask before paying for founder coaching, with a first-hand example from Tech in Asia and a short preparation worksheet.</description>
+    </item>
+    <item>
+      <title>What changed between our Figma designs and the real app</title>
+      <link>https://williswee.com/thoughts/tickertown-design-mistakes.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/tickertown-design-mistakes.html</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description>It’s hard designing an investing game that’s fun to play and easy to read on a phone.</description>
+    </item>
+    <item>
+      <title>A small game to whack together</title>
+      <link>https://williswee.com/thoughts/whack-together-game.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/whack-together-game.html</guid>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Built with Dot, oversized weapons, and a lot of playtesting.</description>
+    </item>
+    <item>
+      <title>I built an orbit watch for fun</title>
+      <link>https://williswee.com/thoughts/orbit-watch.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/orbit-watch.html</guid>
+      <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
+      <description>I built a globe to visualize satellites and track earthquakes for fun.</description>
+    </item>
+    <item>
+      <title>I built a 3D floor plan demo for fun</title>
+      <link>https://williswee.com/thoughts/3d-floorplan-fun.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/3d-floorplan-fun.html</guid>
+      <pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
+      <description>I tried the open-source Pascal Editor on a four-bedroom layout. It makes more sense for small design firms and folks planning a renovation.</description>
+    </item>
+    <item>
+      <title>Daddy, what can you buy with $0.20?</title>
+      <link>https://williswee.com/thoughts/grasshopper.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/grasshopper.html</guid>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
+      <description>My two older girls had never heard of $0.20 recess money. So I told them about the grasshoppers.</description>
+    </item>
+    <item>
+      <title>What I learned redesigning my site with AI</title>
+      <link>https://williswee.com/thoughts/redesign.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/redesign.html</guid>
+      <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
+      <description>75 critic reviews, a return to an earlier design, and the objects from my life.</description>
+    </item>
+    <item>
+      <title>A small experiment with Google Search</title>
+      <link>https://williswee.com/thoughts/googlefluid.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/googlefluid.html</guid>
+      <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Making fluid UI easier to visualize through something we already use.</description>
+    </item>
+    <item>
+      <title>A 9-day meditation retreat</title>
+      <link>https://williswee.com/thoughts/meditationretreat.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/meditationretreat.html</guid>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 GMT</pubDate>
+      <description>52 hours of sitting meditation, 52 hours of walking meditation, and almost total silence.</description>
+    </item>
+    <item>
+      <title>Winning the Best Dad Award?</title>
+      <link>https://williswee.com/thoughts/bestdad.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/bestdad.html</guid>
+      <pubDate>Tue, 15 Sep 2026 00:00:00 GMT</pubDate>
+      <description>My eldest is nine. If 15 years old marks the start of greater independence, I have just over 300 weeks left in this season of being a dad.</description>
+    </item>
+    <item>
+      <title>Everyone says they&apos;re making money investing. Nobody shows the receipts.</title>
+      <link>https://williswee.com/thoughts/tickertownupdate.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/tickertownupdate.html</guid>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+      <description>I stopped vibe investing. Then I realized the hardest part wasn&apos;t just learning to build the system. It was finding anyone willing to share theirs.</description>
+    </item>
+    <item>
+      <title>Freedom is being disliked by other people</title>
+      <link>https://williswee.com/thoughts/freedom.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/freedom.html</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Entrepreneurship is self-expression. Not everyone will like what you express.</description>
+    </item>
+    <item>
+      <title>Most founders I meet don&apos;t talk to users</title>
+      <link>https://williswee.com/thoughts/talktousers.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/talktousers.html</guid>
+      <pubDate>Wed, 19 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Why founders need customer interviews and usability tests alongside analytics. How I ask about real behavior and test products with users.</description>
+    </item>
+    <item>
+      <title>I deposited $10 so I could withdraw $20</title>
+      <link>https://williswee.com/thoughts/nomoney.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/nomoney.html</guid>
+      <pubDate>Tue, 11 Aug 2026 00:00:00 GMT</pubDate>
+      <description>A bad stretch teaches you things money can&apos;t buy back. But it doesn&apos;t teach you how to stop worrying.</description>
+    </item>
+    <item>
+      <title>We talked to 30+ people about TickerTown. Here&apos;s who leaned in.</title>
+      <link>https://williswee.com/thoughts/tickertownusabilitytest.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/tickertownusabilitytest.html</guid>
+      <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
+      <description>The conversations didn&apos;t prove the idea works. They made it clearer who might care.</description>
+    </item>
+    <item>
+      <title>You can&apos;t stop thinking. That&apos;s the whole point.</title>
+      <link>https://williswee.com/thoughts/meditation.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/meditation.html</guid>
+      <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The calm is a side effect. Awareness is the actual skill.</description>
+    </item>
+    <item>
+      <title>The boring ways I use AI</title>
+      <link>https://williswee.com/thoughts/boring-ai.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/boring-ai.html</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
+      <description>AI did change how I work. Here&apos;s how I actually use AI — not to impress, just to get shit done.</description>
+    </item>
+    <item>
+      <title>The joy of building on a stupid idea</title>
+      <link>https://williswee.com/thoughts/hakunamatata.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/hakunamatata.html</guid>
+      <pubDate>Wed, 15 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Low expectations, high focus, and a stupid idea.</description>
+    </item>
+    <item>
+      <title>The startup exited. My founder habits didn&apos;t</title>
+      <link>https://williswee.com/thoughts/habits.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/habits.html</guid>
+      <pubDate>Thu, 09 Jul 2026 00:00:00 GMT</pubDate>
+      <description>The company moved on. My founder muscle memory took longer.</description>
+    </item>
+    <item>
+      <title>I&apos;d do it again, just kinder</title>
+      <link>https://williswee.com/thoughts/kinder.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/kinder.html</guid>
+      <pubDate>Fri, 03 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Same ambition. Less unnecessary heat. Reflections on changing my temperature, not my direction.</description>
+    </item>
+    <item>
+      <title>You shouldn&apos;t have to lose real money to learn investing</title>
+      <link>https://williswee.com/thoughts/tickertown.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/tickertown.html</guid>
+      <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
+      <description>We built TickerTown: an 8-bit game where you can test real stock investing strategies using real market data and fake money.</description>
+    </item>
+    <item>
+      <title>My kids wrote a family success plan. Their user guides are next.</title>
+      <link>https://williswee.com/thoughts/famplan.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/famplan.html</guid>
+      <pubDate>Mon, 22 Jun 2026 00:00:00 GMT</pubDate>
+      <description>We wrote down how our family should work. The kids had opinions. Of course they did.</description>
+    </item>
+    <item>
+      <title>Small disclosures build bonds faster than time</title>
+      <link>https://williswee.com/thoughts/userguide.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/userguide.html</guid>
+      <pubDate>Tue, 09 Jun 2026 00:00:00 GMT</pubDate>
+      <description>That is true for colleagues. But it is also true for friends, partners, parents, and kids.</description>
+    </item>
+    <item>
+      <title>When work goes quiet</title>
+      <link>https://williswee.com/thoughts/nowork.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/nowork.html</guid>
+      <pubDate>Mon, 01 Jun 2026 00:00:00 GMT</pubDate>
+      <description>What happens to work-life balance when the work variable goes quiet? Reflections on systems, parenting, and figuring out what comes next.</description>
+    </item>
+    <item>
+      <title>What I did at TIA</title>
+      <link>https://williswee.com/thoughts/whatidid.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/whatidid.html</guid>
+      <pubDate>Fri, 15 May 2026 00:00:00 GMT</pubDate>
+      <description>A reflection on my 16 years running Tech in Asia end-to-end, the things we built, the failures, and the hidden heroes.</description>
+    </item>
+    <item>
+      <title>Mission-driven founders</title>
+      <link>https://williswee.com/thoughts/mission.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/mission.html</guid>
+      <pubDate>Tue, 05 May 2026 00:00:00 GMT</pubDate>
+      <description>Reflections on why mission-driven founders are rare and how obsession with a mission aligns teams and acts as a painkiller during hardships.</description>
+    </item>
+    <item>
+      <title>One month into the break</title>
+      <link>https://williswee.com/thoughts/onemonth.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/onemonth.html</guid>
+      <pubDate>Thu, 30 Apr 2026 00:00:00 GMT</pubDate>
+      <description>Reflections on life, learning, and building side projects one month after leaving Tech in Asia.</description>
+    </item>
+    <item>
+      <title>Thank you and goodbye, Tech in Asia</title>
+      <link>https://williswee.com/thoughts/goodbye.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/goodbye.html</guid>
+      <pubDate>Tue, 31 Mar 2026 00:00:00 GMT</pubDate>
+      <description>After 16 years of building Tech in Asia, it&apos;s officially time for me to graduate.</description>
+    </item>
+    <item>
+      <title>Tech in Asia x SPH Media</title>
+      <link>https://williswee.com/thoughts/tiasph.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/tiasph.html</guid>
+      <pubDate>Wed, 01 Nov 2023 00:00:00 GMT</pubDate>
+      <description>Exciting news on SPH Media&apos;s plan to acquire Tech in Asia, scaling our mission and preserving our team&apos;s independence and culture.</description>
+    </item>
+    <item>
+      <title>A letter to founders who are burning out</title>
+      <link>https://williswee.com/thoughts/burnout.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/burnout.html</guid>
+      <pubDate>Tue, 12 Sep 2023 00:00:00 GMT</pubDate>
+      <description>A 2023 letter on founder exhaustion, cash-flow mistakes, layoffs, and Tech in Asia’s return to profitability, with lessons from work and family.</description>
+    </item>
+    <item>
+      <title>18 essential reminders from one founder to another</title>
+      <link>https://williswee.com/thoughts/reminders.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/reminders.html</guid>
+      <pubDate>Mon, 08 May 2023 00:00:00 GMT</pubDate>
+      <description>Willis Wee shares 18 lessons from building Tech in Asia: startup focus, customer feedback, hiring, leadership and profitability for fellow founders.</description>
+    </item>
+    <item>
+      <title>Founders are being hit hard by layoffs, too</title>
+      <link>https://williswee.com/thoughts/hithard.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/hithard.html</guid>
+      <pubDate>Wed, 14 Dec 2022 00:00:00 GMT</pubDate>
+      <description>Reflections on the struggles and immense stress founders face during layoffs, and why the growth-at-all-costs model is heavily criticized.</description>
+    </item>
+    <item>
+      <title>Tech in Asia is carbon neutral in time for Earth Day</title>
+      <link>https://williswee.com/thoughts/carbonneutral.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/carbonneutral.html</guid>
+      <pubDate>Thu, 22 Apr 2021 00:00:00 GMT</pubDate>
+      <description>Tech in Asia is carbon neutral for the years 2011, 2012, 2013, 2019, 2020, 2021, and 2022.</description>
+    </item>
+    <item>
+      <title>10 lessons from 10 years of Tech in Asia</title>
+      <link>https://williswee.com/thoughts/ten.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/ten.html</guid>
+      <pubDate>Thu, 25 Mar 2021 00:00:00 GMT</pubDate>
+      <description>Ten lessons from ten years of building Tech in Asia.</description>
+    </item>
+    <item>
+      <title>There’s no such thing as a perfect layoff</title>
+      <link>https://williswee.com/thoughts/layoffsucks.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/layoffsucks.html</guid>
+      <pubDate>Mon, 01 Jun 2020 00:00:00 GMT</pubDate>
+      <description>What I learned from Tech in Asia&apos;s July 2018 layoff, including cash constraints, severance decisions, and leading the remaining team. Written in June 2020.</description>
+    </item>
+    <item>
+      <title>The stress (and mindfuck) curve</title>
+      <link>https://williswee.com/thoughts/stress.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/stress.html</guid>
+      <pubDate>Mon, 13 Apr 2020 00:00:00 GMT</pubDate>
+      <description>Trading notes on dealing with pressure as a founder during the COVID-19 pandemic and navigating the comfort and strain zones.</description>
+    </item>
+    <item>
+      <title>For the first time, we issued bonuses to our team</title>
+      <link>https://williswee.com/thoughts/profitable.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/profitable.html</guid>
+      <pubDate>Thu, 16 Jan 2020 00:00:00 GMT</pubDate>
+      <description>2019 was Tech in Asia&apos;s first year of being profitable, allowing us to give bonuses to our team and take control of our fate.</description>
+    </item>
+    <item>
+      <title>Keep your head down and just get shit done</title>
+      <link>https://williswee.com/thoughts/getshitdone.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/getshitdone.html</guid>
+      <pubDate>Mon, 02 Dec 2019 00:00:00 GMT</pubDate>
+      <description>Reflections on Sea Group&apos;s success and why successful founders tend to keep their heads down and focus on getting work done.</description>
+    </item>
+    <item>
+      <title>It&apos;s been a rough year. Here&apos;s how we&apos;re bouncing back</title>
+      <link>https://williswee.com/thoughts/bounce.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/bounce.html</guid>
+      <pubDate>Wed, 19 Dec 2018 00:00:00 GMT</pubDate>
+      <description>A hard 2018 at Tech in Asia, what we learned, and how we started to recover.</description>
+    </item>
+    <item>
+      <title>Don’t delay building your startup culture</title>
+      <link>https://williswee.com/thoughts/buildculture.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/buildculture.html</guid>
+      <pubDate>Thu, 03 Dec 2015 00:00:00 GMT</pubDate>
+      <description>How culture became one of Tech in Asia&apos;s advantages, and why we should have built it earlier.</description>
+    </item>
+    <item>
+      <title>Joining Y Combinator</title>
+      <link>https://williswee.com/thoughts/yc.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/yc.html</guid>
+      <pubDate>Wed, 04 Feb 2015 00:00:00 GMT</pubDate>
+      <description>Reflections on joining the Y Combinator Winter 2015 batch with Tech in Asia and avoiding complacency.</description>
+    </item>
+    <item>
+      <title>A startup experiment that could snowball into something bigger</title>
+      <link>https://williswee.com/thoughts/tiaexperiment.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/tiaexperiment.html</guid>
+      <pubDate>Tue, 22 Apr 2014 00:00:00 GMT</pubDate>
+      <description>Reflections on building the startup ecosystem in Asia and Tech in Asia&apos;s role as a pan-Asian startup experiment.</description>
+    </item>
+    <item>
+      <title>The biggest problem facing Southeast Asian startups isn’t the ecosystem</title>
+      <link>https://williswee.com/thoughts/youaretheproblem.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/youaretheproblem.html</guid>
+      <pubDate>Thu, 14 Mar 2013 00:00:00 GMT</pubDate>
+      <description>A reflection on the real issue in the Southeast Asian startup ecosystem: the need for better entrepreneurs who focus on building awesome products.</description>
+    </item>
+    <item>
+      <title>Raising a small round forces you to bootstrap</title>
+      <link>https://williswee.com/thoughts/smallround.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/smallround.html</guid>
+      <pubDate>Thu, 31 Jan 2013 00:00:00 GMT</pubDate>
+      <description>A reflection on the benefits of raising a small round of funding and the advantages of bootstrapping for early-stage startups.</description>
+    </item>
+    <item>
+      <title>Learning the hard way</title>
+      <link>https://williswee.com/thoughts/thehardway.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/thehardway.html</guid>
+      <pubDate>Mon, 19 Nov 2012 00:00:00 GMT</pubDate>
+      <description>Reflections on how entrepreneurs often learn their most valuable lessons through failure and adversity.</description>
+    </item>
+    <item>
+      <title>Take some risk</title>
+      <link>https://williswee.com/thoughts/risk.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/risk.html</guid>
+      <pubDate>Thu, 16 Aug 2012 00:00:00 GMT</pubDate>
+      <description>A reflection on the startup ecosystem in Singapore, encouraging entrepreneurs to take more risks and expand abroad.</description>
+    </item>
+    <item>
+      <title>Expanding abroad: Risky, scary, and exciting</title>
+      <link>https://williswee.com/thoughts/abroad.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/abroad.html</guid>
+      <pubDate>Wed, 16 May 2012 00:00:00 GMT</pubDate>
+      <description>Reflections on the challenges and excitement of expanding a startup beyond Singapore and across Asia.</description>
+    </item>
+    <item>
+      <title>Fight hard with no regrets</title>
+      <link>https://williswee.com/thoughts/dontdie.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/dontdie.html</guid>
+      <pubDate>Fri, 27 Apr 2012 00:00:00 GMT</pubDate>
+      <description>A reminder to myself, my team members, and fellow entrepreneurs to fight hard so you have no regrets.</description>
+    </item>
+    <item>
+      <title>We’re Rebranding: Announcing ‘Tech in Asia’</title>
+      <link>https://williswee.com/thoughts/penn-olson-rebrand.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/penn-olson-rebrand.html</guid>
+      <pubDate>Wed, 07 Mar 2012 00:00:00 GMT</pubDate>
+      <description>We’re dropping the name Penn Olson and rebranding our Asia tech news blog to Tech in Asia.</description>
+    </item>
+    <item>
+      <title>My journey as an entrepreneur (so far)</title>
+      <link>https://williswee.com/thoughts/journey.html</link>
+      <guid isPermaLink="true">https://williswee.com/thoughts/journey.html</guid>
+      <pubDate>Thu, 26 May 2011 00:00:00 GMT</pubDate>
+      <description>From selling grasshoppers at recess to founding Tech in Asia.</description>
+    </item>
+  </channel>
+</rss>

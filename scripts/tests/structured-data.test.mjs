@@ -80,10 +80,25 @@ test('uses visible essay facts and one identity, with no invented metadata', asy
     assert.deepEqual(plans.map(plan => plan.path), ['index.html', 'coaching.html', 'thoughts/index.html', 'thoughts/first.html', 'thoughts/second.html']);
     const [home, coaching, archive] = plans.map(plan => plan.data);
     const [first, second] = plans.slice(3).map(plan => schemaNode(plan.data));
-    assert.equal(home['@type'], 'ProfilePage');
-    assert.deepEqual(home.mainEntity, { '@type': 'Person', '@id': `${site}#person`, name: 'Willis Wee', url: site, sameAs: profiles });
+    const website = schemaNode(home, 'WebSite');
+    const profile = schemaNode(home, 'ProfilePage');
+    assert.equal(website['@id'], `${site}#website`);
+    assert.equal(website.url, site);
+    assert.equal(website.author['@id'], `${site}#person`);
+    assert.equal(profile['@type'], 'ProfilePage');
+    assert.equal(profile.isPartOf['@id'], `${site}#website`);
+    assert.deepEqual(profile.mainEntity, {
+        '@type': 'Person',
+        '@id': `${site}#person`,
+        name: 'Willis Wee',
+        url: site,
+        description: 'An existing description.',
+        image: `${site}avatar.png`,
+        sameAs: profiles
+    });
     assert.equal(coaching['@type'], 'WebPage');
-    assert.equal(coaching.about['@id'], home.mainEntity['@id']);
+    assert.equal(coaching.isPartOf['@id'], `${site}#website`);
+    assert.equal(coaching.about['@id'], profile.mainEntity['@id']);
     const service = coaching.mainEntity;
     assert.equal(service['@type'], 'Service');
     assert.equal(service['@id'], `${site}coaching.html#service`);
@@ -92,16 +107,22 @@ test('uses visible essay facts and one identity, with no invented metadata', asy
     assert.equal(service.serviceType, 'Founder coaching');
     assert.equal(service.description, coaching.description);
     assert.deepEqual(service.provider, coaching.author);
-    assert.equal(service.provider['@id'], home.mainEntity['@id']);
-    for (const key of ['offers', 'review', 'aggregateRating', 'address', 'hoursAvailable', 'areaServed', 'potentialAction']) {
+    assert.equal(service.provider['@id'], profile.mainEntity['@id']);
+    for (const key of ['offers', 'review', 'aggregateRating', 'address', 'hoursAvailable', 'areaServed', 'audience', 'potentialAction']) {
         assert.ok(!(key in service), `service must not invent ${key}`);
     }
-    await f.write('coaching.html', f.sources['coaching.html'].replace('Coaching as comrades', 'Coaching<span> with </span>Willis &amp; friends'));
+    await f.write('coaching.html', f.sources['coaching.html']
+        .replace('Coaching as comrades', 'Coaching<span> with </span>Willis &amp; friends')
+        .replace('Existing service copy.', 'Coaching for founders based in Singapore.'));
     const revisedService = (await planStructuredData({ root: f.root }))[1].data.mainEntity;
     assert.equal(revisedService.name, 'Coaching with Willis & friends', 'derive the service name from the visible H1');
     assert.equal(revisedService['@id'], service['@id'], 'a name change must preserve the service identity');
+    assert.deepEqual(revisedService.audience, { '@type': 'Audience', audienceType: 'Startup founders' });
+    assert.ok(!('areaServed' in revisedService), 'provider location must not restrict service areaServed');
     assert.equal(archive['@type'], 'CollectionPage');
+    assert.equal(archive.isPartOf['@id'], `${site}#website`);
     assert.equal(first['@type'], 'BlogPosting');
+    assert.equal(first.isPartOf['@id'], `${site}#website`);
     assert.equal(first.headline, 'Two ways & <choices>');
     assert.equal(first.description, 'An existing description.');
     assert.equal(first.datePublished, '2026-08-19');
@@ -216,7 +237,7 @@ test('preserves verified remote article URLs and only includes profile links sti
     await f.write('thoughts/second.html', f.sources['thoughts/second.html'].replace('</article>',
         '<img src="https://images.example.com/hero.jpg?width=1200&amp;format=webp" alt="Article illustration"></article>'));
     const plans = await planStructuredData({ root: f.root });
-    assert.deepEqual(plans[0].data.mainEntity.sameAs, profiles.slice(0, -1));
+    assert.deepEqual(schemaNode(plans[0].data, 'ProfilePage').mainEntity.sameAs, profiles.slice(0, -1));
     assert.equal(schemaNode(plans.at(-1).data).image, 'https://images.example.com/hero.jpg?width=1200&format=webp');
 });
 
@@ -298,4 +319,33 @@ test('rejects an archive with a conflicting canonical before writing', async t =
         'href="https://williswee.com/thoughts/"', 'href="https://williswee.com/thoughts/index.html"'));
     await assert.rejects(syncStructuredData({ root: f.root }), /Canonical must be/);
     assert.equal(await f.read('index.html'), f.sources['index.html']);
+});
+
+test('derives Person jobTitle, homeLocation, knowsAbout, and Service audience strictly from visible body copy', async t => {
+    const f = await fixture(t);
+    // Mention keywords only in <title>, never in <body>: must NOT trigger body-derived fields.
+    await f.write('index.html', f.sources['index.html'].replace(
+        '<title>Existing title — Willis Wee</title>',
+        '<title>Founder coach for startups and product in Singapore</title>'
+    ));
+    await f.write('coaching.html', f.sources['coaching.html'].replace(
+        '<title>Existing title — Willis Wee</title>',
+        '<title>Coaching for founders in Singapore</title>'
+    ));
+    let plans = await planStructuredData({ root: f.root });
+    let personNode = schemaNode(plans[0].data, 'ProfilePage').mainEntity;
+    let serviceNode = plans[1].data.mainEntity;
+    for (const key of ['jobTitle', 'homeLocation', 'knowsAbout']) assert.ok(!(key in personNode), `head-only text must not invent ${key}`);
+    assert.ok(!('audience' in serviceNode), 'head-only text must not invent service audience');
+
+    // Now place facts visibly in <body>: must emit grounded fields.
+    await f.write('index.html', f.sources['index.html'].replace(
+        '<h1>Willis Wee</h1>',
+        '<h1>Willis Wee</h1><p>Founder in Singapore coaching startups on product.</p>'
+    ));
+    plans = await planStructuredData({ root: f.root });
+    personNode = schemaNode(plans[0].data, 'ProfilePage').mainEntity;
+    assert.equal(personNode.jobTitle, 'Founder and founder coach');
+    assert.deepEqual(personNode.homeLocation, { '@type': 'Place', name: 'Singapore' });
+    assert.deepEqual(personNode.knowsAbout, ['Startups', 'Founder coaching', 'Product building']);
 });

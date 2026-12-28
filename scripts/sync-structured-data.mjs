@@ -37,6 +37,10 @@ function plainText(html) {
     return decodeEntities(contentMarkup(html).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 }
 
+function blockText(html) {
+    return plainText(html.replace(/<\/?(?:p|div|li|ul|ol|h[1-6]|section|article|header|footer|nav|aside|main|blockquote|dt|dd|tr|td|th|summary|figcaption)\b[^>]*>/gi, ' '));
+}
+
 // The site uses ordinary static HTML. Handle quoted attributes without mistaking
 // a '>' in a value for the end of a tag, and never execute HTML or scripts.
 function tags(html, name) {
@@ -184,22 +188,49 @@ export async function planStructuredData({ root = defaultRoot } = {}) {
     const read = path => readFile(resolve(root, path), 'utf8');
     const [home, coaching, archive] = await Promise.all(['index.html', 'coaching.html', 'thoughts/index.html'].map(read));
     const homeFacts = pageFacts(home, 'index.html', site);
-    const profileLinks = new Set(tags(homeFacts.clean, 'a').filter(tag => !tag[0].startsWith('</')).map(tag => attributes(tag[0]).href));
+    const homeBody = one(elements(homeFacts.clean, 'body'), 'index.html', 'body')[1];
+    const homeText = blockText(homeBody);
+    const websiteId = `${site}#website`;
+    const profileLinks = new Set(tags(homeBody, 'a').filter(tag => !tag[0].startsWith('</')).map(tag => attributes(tag[0]).href));
     // Include only verified public profiles that are also visibly linked by this site.
     const sameAs = profileURLs.filter(url => profileLinks.has(url));
     if (!sameAs.length) fail('index.html', 'No known public profile links remain; review Person metadata.');
-    const homepage = { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${site}#profile`,
+    const homeOgImageTag = tags(homeFacts.head, 'meta').find(tag => attributes(tag[0]).property?.toLowerCase() === 'og:image');
+    const homeImage = homeOgImageTag ? attributes(homeOgImageTag[0]).content?.trim() : '';
+    const homePerson = { ...person, description: homeFacts.description };
+    if (/^https?:\/\//i.test(homeImage)) homePerson.image = homeImage;
+    if (/\bfounder\b/i.test(homeText) && /\bcoach/i.test(homeText)) {
+        homePerson.jobTitle = 'Founder and founder coach';
+    }
+    if (/\bSingapore\b/.test(homeText)) homePerson.homeLocation = { '@type': 'Place', name: 'Singapore' };
+    const knowsAbout = [
+        [/\bstartups?\b/i, 'Startups'],
+        [/\bcoach(?:ing|es)?\b/i, 'Founder coaching'],
+        [/\bproduct\b/i, 'Product building']
+    ].filter(([pattern]) => pattern.test(homeText)).map(([, topic]) => topic);
+    if (knowsAbout.length) homePerson.knowsAbout = knowsAbout;
+    homePerson.sameAs = sameAs;
+    const website = { '@type': 'WebSite', '@id': websiteId, url: site, name: person.name,
+        description: homeFacts.description, inLanguage: homeFacts.lang, author: { '@id': person['@id'] } };
+    const profilePage = { '@type': 'ProfilePage', '@id': `${site}#profile`,
         url: site, name: homeFacts.title, description: homeFacts.description, inLanguage: homeFacts.lang,
-        mainEntity: { ...person, sameAs } };
+        isPartOf: { '@id': websiteId }, mainEntity: homePerson };
+    const homepage = { '@context': 'https://schema.org', '@graph': [website, profilePage] };
     const coachingFacts = pageFacts(coaching, 'coaching.html', `${site}coaching.html`);
-    const coachingName = plainText(one(elements(coachingFacts.clean, 'h1'), 'coaching.html', 'coaching H1')[1]);
+    const coachingBody = one(elements(coachingFacts.clean, 'body'), 'coaching.html', 'body')[1];
+    const coachingText = blockText(coachingBody);
+    const coachingName = plainText(one(elements(coachingBody, 'h1'), 'coaching.html', 'coaching H1')[1]);
     if (!coachingName) fail('coaching.html', 'Coaching service name must not be empty.');
+    const coachingService = { '@type': 'Service', '@id': `${coachingFacts.url}#service`, name: coachingName,
+        serviceType: 'Founder coaching', url: coachingFacts.url, description: coachingFacts.description,
+        provider: { ...person } };
+    if (/\bfounders?\b/i.test(coachingText)) {
+        coachingService.audience = { '@type': 'Audience', audienceType: 'Startup founders' };
+    }
     const coachingPage = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${coachingFacts.url}#webpage`,
         url: coachingFacts.url, name: coachingFacts.title, description: coachingFacts.description, inLanguage: coachingFacts.lang,
-        author: { ...person }, about: { '@id': person['@id'] },
-        mainEntity: { '@type': 'Service', '@id': `${coachingFacts.url}#service`, name: coachingName,
-            serviceType: 'Founder coaching', url: coachingFacts.url, description: coachingFacts.description,
-            provider: { ...person } } };
+        isPartOf: { '@id': websiteId }, author: { ...person }, about: { '@id': person['@id'] },
+        mainEntity: coachingService };
     const archiveFacts = pageFacts(archive, 'thoughts/index.html', `${site}thoughts/`);
     const list = one(elements(archiveFacts.clean, 'ul').filter(match =>
         attributes(tags(match[0], 'ul')[0][0]).id === 'article-list'), 'thoughts/index.html', '#article-list')[1];
@@ -217,7 +248,7 @@ export async function planStructuredData({ root = defaultRoot } = {}) {
     if (archiveLinks.some(link => !link.name)) fail('thoughts/index.html', 'Archive essay link names must not be empty.');
     const archivePage = { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${archiveFacts.url}#webpage`,
         url: archiveFacts.url, name: archiveFacts.title, description: archiveFacts.description, inLanguage: archiveFacts.lang,
-        author: { ...person }, mainEntity: { '@type': 'ItemList', numberOfItems: archiveLinks.length,
+        isPartOf: { '@id': websiteId }, author: { ...person }, mainEntity: { '@type': 'ItemList', numberOfItems: archiveLinks.length,
             itemListElement: archiveLinks.map((link, index) => ({ '@type': 'ListItem', position: index + 1,
                 name: link.name, url: new URL(link.slug, archiveFacts.url).href })) } };
     const plans = [{ path: 'index.html', source: home, data: homepage }, { path: 'coaching.html', source: coaching, data: coachingPage },
@@ -233,7 +264,8 @@ export async function planStructuredData({ root = defaultRoot } = {}) {
         if (!headline) fail(path, 'Article headline must not be empty.');
         const articleData = { '@type': 'BlogPosting', '@id': `${facts.url}#article`,
             url: facts.url, mainEntityOfPage: facts.url, headline, description: facts.description,
-            datePublished: publishedDate(article, path), inLanguage: facts.lang, author: { ...person } };
+            datePublished: publishedDate(article, path), inLanguage: facts.lang, isPartOf: { '@id': websiteId },
+            author: { ...person } };
         const image = await articleImage(article, path, facts.url, root);
         if (image) articleData.image = image;
         const breadcrumb = essayBreadcrumbs(facts.clean, path, facts.url, headline);

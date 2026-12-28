@@ -7,6 +7,7 @@
   <title>Willis Wee — Building for joy</title>
   <meta name="description" content="Willis Wee is a founder and product builder in Singapore. He spent 16 years building Tech in Asia and now coaches founders on the side.">
   <link rel="canonical" href="https://williswee.com/">
+  <link rel="alternate" type="application/rss+xml" title="Willis Wee — Writing" href="https://williswee.com/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Willis Wee">
   <meta property="og:title" content="Willis Wee — Building for joy">
@@ -31,25 +32,55 @@
   <script type="application/ld+json" id="structured-data">
         {
             "@context": "https://schema.org",
-            "@type": "ProfilePage",
-            "@id": "https://williswee.com/#profile",
-            "url": "https://williswee.com/",
-            "name": "Willis Wee — Building for joy",
-            "description": "Willis Wee is a founder and product builder in Singapore. He spent 16 years building Tech in Asia and now coaches founders on the side.",
-            "inLanguage": "en",
-            "mainEntity": {
-                "@type": "Person",
-                "@id": "https://williswee.com/#person",
-                "name": "Willis Wee",
-                "url": "https://williswee.com/",
-                "sameAs": [
-                    "https://www.linkedin.com/in/williswee/",
-                    "https://github.com/williswee",
-                    "https://x.com/williswee",
-                    "https://williswee.substack.com",
-                    "https://intro.co/williswee"
-                ]
-            }
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "@id": "https://williswee.com/#website",
+                    "url": "https://williswee.com/",
+                    "name": "Willis Wee",
+                    "description": "Willis Wee is a founder and product builder in Singapore. He spent 16 years building Tech in Asia and now coaches founders on the side.",
+                    "inLanguage": "en",
+                    "author": {
+                        "@id": "https://williswee.com/#person"
+                    }
+                },
+                {
+                    "@type": "ProfilePage",
+                    "@id": "https://williswee.com/#profile",
+                    "url": "https://williswee.com/",
+                    "name": "Willis Wee — Building for joy",
+                    "description": "Willis Wee is a founder and product builder in Singapore. He spent 16 years building Tech in Asia and now coaches founders on the side.",
+                    "inLanguage": "en",
+                    "isPartOf": {
+                        "@id": "https://williswee.com/#website"
+                    },
+                    "mainEntity": {
+                        "@type": "Person",
+                        "@id": "https://williswee.com/#person",
+                        "name": "Willis Wee",
+                        "url": "https://williswee.com/",
+                        "description": "Willis Wee is a founder and product builder in Singapore. He spent 16 years building Tech in Asia and now coaches founders on the side.",
+                        "image": "https://williswee.com/avatar.png",
+                        "jobTitle": "Founder and founder coach",
+                        "homeLocation": {
+                            "@type": "Place",
+                            "name": "Singapore"
+                        },
+                        "knowsAbout": [
+                            "Startups",
+                            "Founder coaching",
+                            "Product building"
+                        ],
+                        "sameAs": [
+                            "https://www.linkedin.com/in/williswee/",
+                            "https://github.com/williswee",
+                            "https://x.com/williswee",
+                            "https://williswee.substack.com",
+                            "https://intro.co/williswee"
+                        ]
+                    }
+                }
+            ]
         }
     </script>
   <script src="https://www.useinflect.ai/inflect-tracking.js" async data-tracking-key="inf_bWe3IXqMv5LxpnXkr-dLkOJpf14UfKm7" data-inflect-install-version="2026-08-12.1"></script>
