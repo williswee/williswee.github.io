@@ -230,6 +230,12 @@ body {
   padding: 24px;
   overflow: auto;
 }
-.timeline-fallback h1 { font-size: 24px; }
+.timeline-fallback h1,
+.timeline-fallback .fallback-title {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+}
 .timeline-fallback p { margin: 12px 0 20px; line-height: 1.5; }
 .timeline-fallback video { display: block; width: 100%; height: auto; }
