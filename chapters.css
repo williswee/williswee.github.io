@@ -1036,6 +1036,28 @@ body {
   gap: 1.35rem;
 }
 
+.related-essays {
+  margin-bottom: 0.35rem;
+}
+.related-essays-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.related-essays .chapter-list {
+  margin-top: 0;
+}
+.related-essays .chapter-list a {
+  padding: 0.9rem 0;
+}
+.related-essays .list-title {
+  font-size: 1.02rem;
+}
+
 .coaching-bar {
   background: var(--paper-bg);
   color: var(--paper-fg);
