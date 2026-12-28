@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/chapters.css?v=7">
-  <script src="/chapters.js?v=5" defer></script>
+  <link rel="stylesheet" href="/chapters.css?v=8">
+  <script src="/chapters.js?v=6" defer></script>
   <script src="site-analytics.js?v=2" defer></script>
   <script type="application/ld+json" id="structured-data">
         {
@@ -121,6 +121,7 @@
     <a class="rail-link is-active" href="#start" data-section="start"><span>Start</span><span class="rail-line"></span></a>
     <a class="rail-link" href="#work" data-section="work"><span>Work</span><span class="rail-line"></span></a>
     <a class="rail-link" href="#coaching" data-section="coaching"><span>Coaching</span><span class="rail-line"></span></a>
+    <a class="rail-link" href="#play" data-section="play"><span>Play</span><span class="rail-line"></span></a>
     <a class="rail-link" href="#notes" data-section="notes"><span>Notes</span><span class="rail-line"></span></a>
     <a class="rail-link" href="#connect" data-section="connect"><span>Life</span><span class="rail-line"></span></a>
   </nav>
@@ -140,23 +141,28 @@
             <p>I coach founders on the side. If you’re facing a hard team decision or trying to decide what to stop, <a class="craft-link" href="/coaching.html#what-we-can-work-on">see what we can work on together</a>.</p>
 
             <div class="cta-row cta-row--buttons">
-              <a class="cta-primary" href="/coaching.html#send-a-note">Send me a note →</a>
+              <a class="cta-primary" href="/coaching.html#send-a-note"><span>Send me a note</span><span class="cta-arrow" aria-hidden="true">→</span></a>
               <a class="cta-outline" href="/work.html">Explore my work</a>
               <a class="cta-outline" href="/thoughts/">Read my writing</a>
             </div>
           </div>
 
-          <figure class="geo-frame" aria-label="Product, people, and business converging on mission">
-            <svg viewBox="0 0 360 220" aria-hidden="true">
-              <circle cx="180" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="1" opacity="0.72"/>
-              <circle cx="144" cy="144" r="64" fill="none" stroke="currentColor" stroke-width="1" opacity="0.72"/>
-              <circle cx="216" cy="144" r="64" fill="none" stroke="currentColor" stroke-width="1" opacity="0.72"/>
-              <circle cx="180" cy="126" r="3" fill="currentColor"/>
-              <text x="180" y="48" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="Onest, sans-serif">Product</text>
-              <text x="116" y="166" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="Onest, sans-serif">People</text>
-              <text x="244" y="166" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="Onest, sans-serif">Business</text>
-              <text x="180" y="114" text-anchor="middle" fill="currentColor" font-size="9.5" paint-order="stroke" stroke="var(--plane-0)" stroke-width="6" stroke-linejoin="round" font-family="Onest, sans-serif">Mission</text>
-            </svg>
+          <figure class="joy-specimen" aria-label="A real note from Willis Wee’s daily gratitude archive">
+            <div class="joy-specimen-head">
+              <a id="joy-note-link" href="/gratitude.html#note-126">Daily gratitude · #126</a>
+              <time id="joy-note-date" datetime="2026-12-28">28 Dec 2026</time>
+            </div>
+            <div class="joy-specimen-body">
+              <p class="joy-specimen-text" id="joy-note-text">Had a lot of fun with the kids and the neighbor’s kids. Impromptu cycling along ECP and gaming session. Great fun!</p>
+            </div>
+            <div class="joy-specimen-foot">
+              <button class="joy-shuffle-btn" id="joy-shuffle-btn" type="button" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.76-4.24"/><path d="M16 4v4h-4"/></svg>
+                <span>Another small joy</span>
+              </button>
+              <a class="joy-specimen-all" href="/gratitude.html"><span>All notes</span>&nbsp;<span class="cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+            <span class="visually-hidden" id="joy-live-status" role="status" aria-live="polite"></span>
           </figure>
         </div>
       </div>
@@ -171,19 +177,24 @@
             <p>I come alive when product, people, and business need to come together coherently to get shit done and deliver on the mission.</p>
           </div>
 
-          <figure class="geo-frame" aria-label="Tech in Asia timeline: TIA 2010, YC W15, Exit 2024">
-            <svg viewBox="0 0 360 92" aria-hidden="true">
-              <line x1="34" y1="54" x2="326" y2="54" stroke="currentColor" stroke-width="1"/>
-              <line x1="34" y1="42" x2="34" y2="66" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="142" y1="44" x2="142" y2="64" stroke="currentColor" stroke-width="1.2"/>
-              <line x1="326" y1="42" x2="326" y2="66" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="34" cy="54" r="3.2" fill="currentColor"/>
-              <circle cx="142" cy="54" r="3.2" fill="currentColor"/>
-              <circle cx="326" cy="54" r="3.2" fill="currentColor"/>
-              <text x="34" y="28" text-anchor="start" fill="currentColor" font-size="11" font-family="Onest, sans-serif">TIA 2010</text>
-              <text x="142" y="28" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.82" font-family="Onest, sans-serif">YC W15</text>
-              <text x="326" y="28" text-anchor="end" fill="currentColor" font-size="11" font-family="Onest, sans-serif">Exit 2024</text>
-            </svg>
+          <figure class="timeline-card" data-tia-timeline aria-label="Tech in Asia milestones: TIA 2010, YC W15, Exit 2024">
+            <div class="timeline-axis" role="tablist" aria-label="Tech in Asia milestones">
+              <button class="timeline-node" type="button" role="tab" id="home-ms-2010" aria-selected="true" aria-controls="home-ms-panel" tabindex="0">
+                <span class="timeline-label">TIA 2010</span>
+                <span class="timeline-marker" aria-hidden="true"><span class="timeline-tick"></span><span class="timeline-dot"></span></span>
+              </button>
+              <button class="timeline-node" type="button" role="tab" id="home-ms-yc" aria-selected="false" aria-controls="home-ms-panel" tabindex="-1">
+                <span class="timeline-label">YC W15</span>
+                <span class="timeline-marker" aria-hidden="true"><span class="timeline-tick"></span><span class="timeline-dot"></span></span>
+              </button>
+              <button class="timeline-node" type="button" role="tab" id="home-ms-exit" aria-selected="false" aria-controls="home-ms-panel" tabindex="-1">
+                <span class="timeline-label">Exit 2024</span>
+                <span class="timeline-marker" aria-hidden="true"><span class="timeline-tick"></span><span class="timeline-dot"></span></span>
+              </button>
+            </div>
+            <div class="timeline-panel" id="home-ms-panel" role="tabpanel" aria-labelledby="home-ms-2010" aria-live="polite">
+              <p class="timeline-caption">Started as Penn Olson at 23, pivoted to cover Asia’s tech scene, and raised seed funding from East Ventures.</p>
+            </div>
           </figure>
         </div>
 
@@ -199,21 +210,11 @@
             </a>
           </li>
           <li>
-            <a href="/coaching.html">
-              <span class="list-year">Sessions</span>
+            <a href="/work.html#tuition-center">
+              <span class="list-year">1997–2011</span>
               <span class="list-body">
-                <span class="list-title">Coaching as comrades</span>
-                <span class="list-sub">Candid conversations that help founders get unstuck.</span>
-              </span>
-              <span class="list-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="/play">
-              <span class="list-year">Play</span>
-              <span class="list-body">
-                <span class="list-title">Randomly fun projects</span>
-                <span class="list-sub">Things I build just to explore.</span>
+                <span class="list-title">Earlier hustles</span>
+                <span class="list-sub">A tuition center at 19, trading cards at 15, and grasshoppers at 10.</span>
               </span>
               <span class="list-arrow" aria-hidden="true">→</span>
             </a>
@@ -221,7 +222,7 @@
         </ul>
 
         <div class="cta-row">
-          <a class="craft-link" href="/work.html">Full work history →</a>
+          <a class="craft-link" href="/work.html"><span>Full work history</span>&nbsp;<span class="cta-arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -235,8 +236,8 @@
             <p>I coach founders on the side, at any stage. We work through difficult decisions, team challenges, and what to focus on next.</p>
             <p>Tell me what you’re working through. We’ll think through the situation and your options together.</p>
             <div class="cta-row">
-              <a class="paper-cta" href="/coaching.html#send-a-note">Send me a note →</a>
-              <a class="paper-link" href="https://intro.co/williswee" target="_blank" rel="noopener noreferrer">Prefer Intro? Book a session ↗</a>
+              <a class="paper-cta" href="/coaching.html#send-a-note"><span>Send me a note</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+              <a class="paper-link" href="https://intro.co/williswee" target="_blank" rel="noopener noreferrer"><span>Prefer Intro? Book a session</span>&nbsp;<span class="cta-arrow" aria-hidden="true">↗</span></a>
             </div>
           </div>
 
@@ -255,14 +256,53 @@
             </li>
             <li>
               <strong>Explore coaching</strong>
-              <a class="paper-link" href="/coaching.html">See what we can work on, wall of love &amp; FAQ →</a>
+              <a class="paper-link" href="/coaching.html"><span>See what we can work on, wall of love &amp; FAQ</span>&nbsp;<span class="cta-arrow" aria-hidden="true">→</span></a>
             </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 4: Notes (#0C0C0C) -->
+    <!-- Chapter 4: Play (#0F0F0F) -->
+    <section class="chapter-plate plate-1 chapter-plate--play" id="play" aria-labelledby="play-title">
+      <div class="plate-inner">
+        <div class="play-home-head">
+          <h2 id="play-title">Randomly fun projects.</h2>
+          <p>Things I build just to explore.</p>
+        </div>
+
+        <div class="play-grid">
+          <article class="play-card play-card--pin">
+            <span class="play-card-date">Featured · 14 December 2026</span>
+            <h3>@lil.miss.doodle</h3>
+            <div class="prose play-card-body">
+              <p>A drawing shop started with my three daughters (Diana, Laura, and Kara). Tell us what you want drawn in your own words, and one of the girls draws it by hand. See: <a href="https://lilmissdoodle.com/story" target="_blank" rel="noopener noreferrer">founding story</a> and <a href="https://lilmissdoodle.com/pnl" target="_blank" rel="noopener noreferrer">P&amp;L</a>.</p>
+            </div>
+            <div class="play-card-foot">
+              <a class="play-card-link" href="https://lilmissdoodle.com/" target="_blank" rel="noopener noreferrer"><span>Visit lilmissdoodle.com</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="play-card">
+            <span class="play-card-date">24 December 2026</span>
+            <h3>Christmas 2026 Pop-Up</h3>
+            <div class="prose play-card-body">
+              <p>A 3D paper pop-up village built from our family’s 2026 Christmas memories and inside jokes, using the open-source <a href="https://github.com/xikhar/papercraft" target="_blank" rel="noopener noreferrer">Papercraft</a> skill. Click around five stations, release a sky lantern wish, or fold the whole thing flat.</p>
+            </div>
+            <div class="play-card-foot">
+              <a class="play-card-link" href="https://dlkb2026.vercel.app/" target="_blank" rel="noopener noreferrer"><span>Open the pop-up</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="play-home-actions">
+          <a class="craft-link" href="/play"><span>Explore all 14 projects</span>&nbsp;<span class="cta-arrow" aria-hidden="true">→</span></a>
+          <a class="cta-outline" href="/play?surprise=1"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="3" y="3" width="14" height="14"/><circle cx="7" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg><span>Surprise me</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Notes (#0C0C0C) -->
     <section class="chapter-plate plate-3" id="notes" aria-labelledby="notes-title">
       <div class="plate-inner">
         <h2 id="notes-title">Notes from the long game.</h2>
@@ -271,16 +311,16 @@
           <div>
             <ul class="chapter-list list-flush">
               <li>
-                <a href="/thoughts/lilmissdoodle2.html">
-                  <span class="list-year">20 Dec 26</span>
-                  <span class="list-body"><span class="list-title">I didn't know my daughter was losing sleep over our money</span></span>
+                <a href="/thoughts/dlkletter.html">
+                  <span class="list-year">28 Dec 26</span>
+                  <span class="list-body"><span class="list-title">Dear DLK: Be kinder like your mom, and stay relentless</span></span>
                   <span class="list-arrow" aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
-                <a href="/thoughts/lilmissdoodle.html">
-                  <span class="list-year">14 Dec 26</span>
-                  <span class="list-body"><span class="list-title">My 3 daughters started a drawing shop</span></span>
+                <a href="/thoughts/lilmissdoodle2.html">
+                  <span class="list-year">20 Dec 26</span>
+                  <span class="list-body"><span class="list-title">I didn’t know my daughter was losing sleep over our money</span></span>
                   <span class="list-arrow" aria-hidden="true">→</span>
                 </a>
               </li>
@@ -312,7 +352,7 @@
             <div class="newsletter-band" id="newsletter">
               <h3>Get my next essay by email.</h3>
               <p>I write about the chaos of building products, founder life, and being a dad to three daughters.</p>
-              <a class="cta-primary" href="https://williswee.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack ↗</a>
+              <a class="cta-primary" href="https://williswee.substack.com/subscribe" target="_blank" rel="noopener noreferrer"><span>Subscribe on Substack</span><span class="cta-arrow" aria-hidden="true">↗</span></a>
             </div>
 
             <div class="garden-strip">
@@ -326,7 +366,7 @@
       </div>
     </section>
 
-    <!-- Chapter 5: Life & Connect (#060606) -->
+    <!-- Chapter 6: Life & Connect (#060606) -->
     <section class="chapter-plate plate-4" id="connect" aria-labelledby="life-title">
       <div class="plate-inner">
         <div class="plate-split">
@@ -405,7 +445,11 @@
 
   <footer class="chapters-footer">
     <div class="chapters-footer-inner">
-      <span>© 2026 Willis Wee</span>
+      <span class="footer-meta">
+        <span>© 2026 Willis Wee</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-sg-clock" data-sg-clock>Singapore</span>
+      </span>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="/">Home</a>
         <a href="/work.html">Work</a>

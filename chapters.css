@@ -1769,7 +1769,8 @@ button.cta-outline:disabled,
   font-variant-numeric: tabular-nums;
 }
 
-.play-card h2 {
+.play-card h2,
+.play-card h3 {
   font-size: clamp(1.3rem, 2.2vw, 1.55rem);
   margin: 0;
 }
@@ -2912,6 +2913,422 @@ form[data-note-state="success"] .coaching-note-status {
   .tally-cell:hover,
   .tally-cell.is-current {
     transition-property: background-color, border-color;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Homepage Delight: Daily Joy Specimen, Interactive Timeline, Play Chapter,
+   Gliding CTA Arrows & Quiet Singapore Footer Clock
+   ========================================================================== */
+.joy-specimen {
+  margin: 0;
+  border: 1px solid var(--hairline-strong);
+  background: var(--plane-0);
+  display: flex;
+  flex-direction: column;
+}
+
+.joy-specimen-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.joy-specimen-head a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 160ms var(--ease);
+}
+
+.joy-specimen-head a:hover,
+.joy-specimen-head a:focus-visible {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+}
+
+.joy-specimen-head time {
+  white-space: nowrap;
+}
+
+.joy-specimen-body {
+  padding: 1.2rem 1.25rem;
+  min-height: 7.4rem;
+  display: flex;
+  align-items: center;
+}
+
+.joy-specimen-text {
+  margin: 0;
+  max-width: none;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--fg);
+  transition: opacity 150ms var(--ease);
+}
+
+.joy-specimen-text.is-fading {
+  opacity: 0;
+}
+
+.joy-specimen-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.2rem 1.25rem;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.8rem;
+}
+
+.joy-shuffle-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--fg-soft);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 160ms var(--ease);
+}
+
+.joy-shuffle-btn[hidden] {
+  display: none;
+}
+
+.joy-shuffle-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  flex-shrink: 0;
+  transition: transform 260ms var(--ease);
+}
+
+.joy-shuffle-btn:hover,
+.joy-shuffle-btn:focus-visible {
+  color: var(--fg);
+}
+
+.joy-shuffle-btn.is-spinning svg {
+  transform: rotate(180deg);
+}
+
+.joy-specimen-all {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  transition: color 160ms var(--ease);
+}
+
+.joy-specimen-all:hover,
+.joy-specimen-all:focus-visible {
+  color: var(--fg);
+}
+
+/* Interactive Tech in Asia Hairline Timeline (shared by Home & Work) */
+.timeline-card {
+  margin: 0;
+  border: 1px solid var(--hairline);
+  background: var(--plane-0);
+  padding: 1.15rem 1.25rem 1.1rem;
+}
+
+.timeline-axis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative;
+  margin-bottom: 0.9rem;
+}
+
+.timeline-axis::before {
+  content: "";
+  position: absolute;
+  left: 16.67%;
+  right: 16.67%;
+  bottom: calc(0.25rem + 4px);
+  height: 1px;
+  background: var(--hairline-strong);
+  pointer-events: none;
+}
+
+.timeline-node {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0.25rem 0.25rem;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  cursor: pointer;
+  color: var(--fg-muted);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  transition: color 160ms var(--ease);
+}
+
+.timeline-node:hover,
+.timeline-node:focus-visible,
+.timeline-node[aria-selected="true"] {
+  color: var(--fg);
+}
+
+.timeline-node[aria-selected="true"] .timeline-label {
+  font-weight: 500;
+}
+
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-tick {
+  width: 1px;
+  height: 10px;
+  background: var(--hairline-strong);
+  transition: background-color 160ms var(--ease);
+}
+
+.timeline-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--plane-0);
+  border: 1.5px solid var(--fg-muted);
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.timeline-node:hover .timeline-dot,
+.timeline-node:focus-visible .timeline-dot {
+  border-color: var(--fg);
+}
+
+.timeline-node[aria-selected="true"] .timeline-tick {
+  background: var(--fg);
+}
+
+.timeline-node[aria-selected="true"] .timeline-dot {
+  background: var(--fg);
+  border-color: var(--fg);
+}
+
+.timeline-panel {
+  border-top: 1px solid var(--hairline);
+  padding-top: 0.85rem;
+  min-height: 4.1rem;
+  display: flex;
+  align-items: center;
+}
+
+.timeline-caption {
+  margin: 0;
+  max-width: none;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--fg-soft);
+  transition: opacity 150ms var(--ease);
+}
+
+.timeline-caption.is-fading {
+  opacity: 0;
+}
+
+.play-card--pin {
+  border-color: var(--hairline-strong);
+}
+
+/* Dedicated Play Chapter on Homepage (distinct from Writing's .chapter-plate--compact) */
+.chapter-plate--play {
+  padding-block: clamp(3.4rem, 6.2vw, 5rem);
+}
+
+.play-home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.play-home-head h2 {
+  margin: 0;
+}
+
+.play-home-head p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 0.96rem;
+}
+
+.play-home-actions {
+  margin-top: 1.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+}
+
+/* Consistent CTA & Link Arrow Micro-Motion (preserves inline wrapping & muted underline tokens) */
+.cta-arrow {
+  display: inline-block;
+  text-decoration: none;
+  transition: transform 200ms var(--ease);
+}
+
+.craft-link:has(.cta-arrow),
+.paper-link:has(.cta-arrow) {
+  text-decoration: none;
+}
+
+.craft-link:has(.cta-arrow) > span:first-child {
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 180ms var(--ease);
+}
+
+.craft-link:has(.cta-arrow):hover > span:first-child,
+.craft-link:has(.cta-arrow):focus-visible > span:first-child {
+  text-decoration-color: var(--fg);
+}
+
+.paper-link:has(.cta-arrow) > span:first-child {
+  text-decoration: underline;
+  text-decoration-color: var(--paper-muted);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 180ms var(--ease);
+}
+
+.paper-link:has(.cta-arrow):hover > span:first-child,
+.paper-link:has(.cta-arrow):focus-visible > span:first-child {
+  text-decoration-color: var(--paper-fg);
+}
+
+.cta-primary:hover .cta-arrow,
+.cta-primary:focus-visible .cta-arrow,
+.paper-cta:hover .cta-arrow,
+.paper-cta:focus-visible .cta-arrow,
+.paper-link:hover .cta-arrow,
+.paper-link:focus-visible .cta-arrow,
+.craft-link:hover .cta-arrow,
+.craft-link:focus-visible .cta-arrow,
+.joy-specimen-all:hover .cta-arrow,
+.joy-specimen-all:focus-visible .cta-arrow {
+  transform: translateX(3px);
+}
+
+a[target="_blank"]:hover .cta-arrow,
+a[target="_blank"]:focus-visible .cta-arrow,
+.connect-links a:hover > span:last-child,
+.connect-links a:focus-visible > span:last-child {
+  transform: translate(2px, -2px);
+}
+
+.connect-links a > span:last-child {
+  display: inline-block;
+  transition: transform 200ms var(--ease), color 200ms var(--ease);
+}
+
+/* Quiet Singapore Footer Clock */
+.footer-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.footer-sep {
+  color: var(--fg-muted);
+}
+
+.footer-sg-clock {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .joy-specimen-head,
+  .joy-specimen-foot {
+    padding-inline: 1.05rem;
+  }
+  .joy-specimen-body {
+    padding: 1.05rem;
+    min-height: 8.6rem;
+  }
+  .timeline-card {
+    padding: 1rem 1rem 0.95rem;
+  }
+  .timeline-panel {
+    min-height: 4.9rem;
+  }
+  .play-home-actions .craft-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-arrow,
+  .connect-links a > span:last-child,
+  .play-card-link span:last-child,
+  .joy-shuffle-btn svg,
+  .joy-specimen-text,
+  .timeline-caption {
+    transition-property: opacity, color, background-color, border-color;
+  }
+  .cta-primary:hover .cta-arrow,
+  .cta-primary:focus-visible .cta-arrow,
+  .paper-cta:hover .cta-arrow,
+  .paper-cta:focus-visible .cta-arrow,
+  .paper-link:hover .cta-arrow,
+  .paper-link:focus-visible .cta-arrow,
+  .craft-link:hover .cta-arrow,
+  .craft-link:focus-visible .cta-arrow,
+  .joy-specimen-all:hover .cta-arrow,
+  .joy-specimen-all:focus-visible .cta-arrow,
+  a[target="_blank"]:hover .cta-arrow,
+  a[target="_blank"]:focus-visible .cta-arrow,
+  .connect-links a:hover > span:last-child,
+  .connect-links a:focus-visible > span:last-child,
+  .play-card-link:hover span:last-child,
+  .play-card-link:focus-visible span:last-child,
+  .play-card-link[target="_blank"]:hover span:last-child,
+  .play-card-link[target="_blank"]:focus-visible span:last-child,
+  .joy-shuffle-btn.is-spinning svg {
     transform: none;
   }
 }

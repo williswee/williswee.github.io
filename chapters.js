@@ -645,6 +645,19 @@
     syncTriggerAvailability();
     updateDockAndFocus();
 
+    if (config.autoTriggerParam) {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get(config.autoTriggerParam) === '1') {
+          params.delete(config.autoTriggerParam);
+          const cleanSearch = params.toString();
+          const cleanUrl = window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash;
+          window.history.replaceState(null, '', cleanUrl);
+          pickRandom();
+        }
+      } catch (_) {}
+    }
+
     return {
       clear: (restoreStatus = true) => clearSpotlight(restoreStatus),
       refresh: syncTriggerAvailability,
@@ -770,5 +783,144 @@
         }
       });
     });
+  }
+
+  // 10. Hero Daily Joy Specimen (12 distinct <=120-char verbatim notes, Fisher-Yates deck, 0px CLS)
+  const joyBtn = document.getElementById('joy-shuffle-btn');
+  const joyLink = document.getElementById('joy-note-link');
+  const joyDate = document.getElementById('joy-note-date');
+  const joyText = document.getElementById('joy-note-text');
+  const joyStatus = document.getElementById('joy-live-status');
+  if (joyBtn && joyLink && joyDate && joyText) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const JOYS = [
+      { num: 126, iso: '2026-12-28', date: '28 Dec 2026', text: 'Had a lot of fun with the kids and the neighbor’s kids. Impromptu cycling along ECP and gaming session. Great fun!' },
+      { num: 124, iso: '2026-12-24', date: '24 Dec 2026', text: 'Delivered an artwork for a customer and had a chance for the girls to tour his office. Super grateful.' },
+      { num: 122, iso: '2026-12-22', date: '22 Dec 2026', text: 'I really, really married the right person. I’m so effing lucky. Thank you for letting me meet her!!' },
+      { num: 121, iso: '2026-12-21', date: '21 Dec 2026', text: 'Watched Harry Potter, and it seems like the kids are getting interested too.' },
+      { num: 116, iso: '2026-12-14', date: '14 Dec 2026', text: 'Brought the 3 girls to cycle and scoot to the playground beside the beach. Fun and therapeutic.' },
+      { num: 115, iso: '2026-12-11', date: '11 Dec 2026', text: 'Being able to care for others is a gift. Thankful I’m able to do it for loved ones.' },
+      { num: 112, iso: '2026-12-08', date: '8 Dec 2026', text: 'Much needed run and gym session in the morning. Can’t wait to play tennis when time permits.' },
+      { num: 110, iso: '2026-12-04', date: '4 Dec 2026', text: 'Go-karting was fun. The staff were kind enough to give the kids a few extra laps.' },
+      { num: 109, iso: '2026-12-03', date: '3 Dec 2026', text: 'Had nasi lemak for dinner. Kids want it again. Adults seem OK to comply.' },
+      { num: 108, iso: '2026-12-02', date: '2 Dec 2026', text: 'My girls were very kind to a boy after seeing his mom cry. It showed real empathy on their part. I’m so proud of them.' },
+      { num: 106, iso: '2026-11-30', date: '30 Nov 2026', text: 'Went ice skating with the kids. Two of them were first-timers, and all of them showed grit.' },
+      { num: 104, iso: '2026-11-26', date: '26 Nov 2026', text: 'We did some baking today. All three girls baked something, and they looked adorable in their mini chef outfits.' }
+    ];
+
+    function buildDeck(excludeIdx) {
+      const idxs = JOYS.map((_, i) => i).filter(i => i !== excludeIdx);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      return idxs;
+    }
+
+    joyBtn.hidden = false;
+    let currentIdx = 0;
+    let deck = buildDeck(0);
+    let swapTimer = null;
+    let spinTimer = null;
+
+    joyBtn.addEventListener('click', () => {
+      if (!deck.length) deck = buildDeck(currentIdx);
+      const nextIdx = deck.pop();
+      currentIdx = nextIdx;
+      const item = JOYS[currentIdx];
+      clearTimeout(swapTimer);
+      clearTimeout(spinTimer);
+
+      const commit = () => {
+        joyLink.textContent = 'Daily gratitude · #' + item.num;
+        joyLink.href = '/gratitude.html#note-' + item.num;
+        joyDate.textContent = item.date;
+        joyDate.setAttribute('datetime', item.iso);
+        joyText.textContent = item.text;
+        joyText.classList.remove('is-fading');
+        if (joyStatus) joyStatus.textContent = 'Daily gratitude #' + item.num + ', ' + item.date + ': ' + item.text;
+      };
+
+      if (reducedMotion.matches) {
+        commit();
+        return;
+      }
+      joyBtn.classList.add('is-spinning');
+      spinTimer = setTimeout(() => joyBtn.classList.remove('is-spinning'), 260);
+      joyText.classList.add('is-fading');
+      swapTimer = setTimeout(commit, 130);
+    });
+  }
+
+  // 11. Interactive Tech in Asia Hairline Timeline (shared by Home & Work; click + keyboard only)
+  document.querySelectorAll('[data-tia-timeline]').forEach(root => {
+    const tabs = Array.from(root.querySelectorAll('.timeline-node[role="tab"]'));
+    const panel = root.querySelector('.timeline-panel');
+    const caption = root.querySelector('.timeline-caption');
+    if (!tabs.length || !panel || !caption) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const MILESTONES = [
+      'Started as Penn Olson at 23, pivoted to cover Asia’s tech scene, and raised seed funding from East Ventures.',
+      'Joined Y Combinator Winter 2015—batchmates included GitLab, Razorpay, and GrubMarket.',
+      'Acquired by SPH Media in Jan 2024; stepped down as CEO in Mar 2026 after 16 years.'
+    ];
+
+    let activeMs = 0;
+    let msTimer = null;
+
+    function selectMilestone(idx, shouldFocus) {
+      if (idx === activeMs) {
+        if (shouldFocus) tabs[idx].focus();
+        return;
+      }
+      activeMs = idx;
+      tabs.forEach((tab, i) => {
+        const on = i === idx;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panel.setAttribute('aria-labelledby', tabs[idx].id);
+      if (shouldFocus) tabs[idx].focus();
+
+      clearTimeout(msTimer);
+      if (reducedMotion.matches) {
+        caption.textContent = MILESTONES[idx];
+        return;
+      }
+      caption.classList.add('is-fading');
+      msTimer = setTimeout(() => {
+        caption.textContent = MILESTONES[idx];
+        caption.classList.remove('is-fading');
+      }, 120);
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectMilestone(idx, false));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); selectMilestone((idx + 1) % tabs.length, true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); selectMilestone((idx - 1 + tabs.length) % tabs.length, true); }
+        else if (e.key === 'Home') { e.preventDefault(); selectMilestone(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); selectMilestone(tabs.length - 1, true); }
+      });
+    });
+  });
+
+  // 12. Quiet Singapore Footer Clock (Intl Asia/Singapore, hourCycle h23, static fallback "Singapore")
+  const sgClockEls = document.querySelectorAll('[data-sg-clock]');
+  if (sgClockEls.length) {
+    function updateSgClock() {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Singapore',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23'
+        }).format(new Date());
+        sgClockEls.forEach(el => { el.textContent = 'Singapore, ' + formatted + ' SGT'; });
+      } catch (_) {}
+    }
+    updateSgClock();
+    window.setInterval(updateSgClock, 30000);
   }
 })();

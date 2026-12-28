@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/chapters.css?v=7">
-  <script src="/chapters.js?v=5" defer></script>
+  <link rel="stylesheet" href="/chapters.css?v=8">
+  <script src="/chapters.js?v=6" defer></script>
   <script src="site-analytics.js?v=2" defer></script>
   <script src="https://www.useinflect.ai/inflect-tracking.js" async data-tracking-key="inf_bWe3IXqMv5LxpnXkr-dLkOJpf14UfKm7" data-inflect-install-version="2026-08-12.1"></script>
 </head>
@@ -73,22 +73,27 @@
           <div>
             <p class="lede">From a school side business hustle to 16 years at Tech in Asia. A few things I’ve built, and the lessons I’m still carrying.</p>
             <div class="cta-row">
-              <a class="craft-link" href="/play">Explore my side projects and experiments →</a>
+              <a class="craft-link" href="/play"><span>Explore my side projects and experiments</span>&nbsp;<span class="cta-arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
-          <figure class="geo-frame" aria-label="Tech in Asia timeline: TIA 2010, YC W15, Exit 2024">
-            <svg viewBox="0 0 360 92" aria-hidden="true">
-              <line x1="34" y1="54" x2="326" y2="54" stroke="currentColor" stroke-width="1"/>
-              <line x1="34" y1="42" x2="34" y2="66" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="142" y1="44" x2="142" y2="64" stroke="currentColor" stroke-width="1.2"/>
-              <line x1="326" y1="42" x2="326" y2="66" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="34" cy="54" r="3.2" fill="currentColor"/>
-              <circle cx="142" cy="54" r="3.2" fill="currentColor"/>
-              <circle cx="326" cy="54" r="3.2" fill="currentColor"/>
-              <text x="34" y="28" text-anchor="start" fill="currentColor" font-size="11" font-family="Onest, sans-serif">TIA 2010</text>
-              <text x="142" y="28" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.82" font-family="Onest, sans-serif">YC W15</text>
-              <text x="326" y="28" text-anchor="end" fill="currentColor" font-size="11" font-family="Onest, sans-serif">Exit 2024</text>
-            </svg>
+          <figure class="timeline-card" data-tia-timeline aria-label="Tech in Asia milestones: TIA 2010, YC W15, Exit 2024">
+            <div class="timeline-axis" role="tablist" aria-label="Tech in Asia milestones">
+              <button class="timeline-node" type="button" role="tab" id="work-ms-2010" aria-selected="true" aria-controls="work-ms-panel" tabindex="0">
+                <span class="timeline-label">TIA 2010</span>
+                <span class="timeline-marker" aria-hidden="true"><span class="timeline-tick"></span><span class="timeline-dot"></span></span>
+              </button>
+              <button class="timeline-node" type="button" role="tab" id="work-ms-yc" aria-selected="false" aria-controls="work-ms-panel" tabindex="-1">
+                <span class="timeline-label">YC W15</span>
+                <span class="timeline-marker" aria-hidden="true"><span class="timeline-tick"></span><span class="timeline-dot"></span></span>
+              </button>
+              <button class="timeline-node" type="button" role="tab" id="work-ms-exit" aria-selected="false" aria-controls="work-ms-panel" tabindex="-1">
+                <span class="timeline-label">Exit 2024</span>
+                <span class="timeline-marker" aria-hidden="true"><span class="timeline-tick"></span><span class="timeline-dot"></span></span>
+              </button>
+            </div>
+            <div class="timeline-panel" id="work-ms-panel" role="tabpanel" aria-labelledby="work-ms-2010" aria-live="polite">
+              <p class="timeline-caption">Started as Penn Olson at 23, pivoted to cover Asia’s tech scene, and raised seed funding from East Ventures.</p>
+            </div>
           </figure>
         </div>
       </div>
@@ -273,7 +278,7 @@
                         looking back, that was probably where I caught the builder bug.</p>
           </article>
           <div class="cta-row work-onward">
-            <a class="cta-primary" href="/thoughts/">Read my writing →</a>
+            <a class="cta-primary" href="/thoughts/"><span>Read my writing</span><span class="cta-arrow" aria-hidden="true">→</span></a>
             <a class="craft-link" href="/#connect">Say hello and connect</a>
           </div>
         </div>
@@ -283,7 +288,11 @@
 
   <footer class="chapters-footer">
     <div class="chapters-footer-inner">
-      <span>© 2026 Willis Wee</span>
+      <span class="footer-meta">
+        <span>© 2026 Willis Wee</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-sg-clock" data-sg-clock>Singapore</span>
+      </span>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="/">Home</a>
         <a href="/work.html">Work</a>

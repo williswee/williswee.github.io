@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/chapters.css?v=7">
-  <script src="/chapters.js?v=5" defer></script>
+  <link rel="stylesheet" href="/chapters.css?v=8">
+  <script src="/chapters.js?v=6" defer></script>
   <script src="site-analytics.js?v=2" defer></script>
   <script src="https://www.useinflect.ai/inflect-tracking.js" async data-tracking-key="inf_bWe3IXqMv5LxpnXkr-dLkOJpf14UfKm7" data-inflect-install-version="2026-08-12.1"></script>
 </head>
@@ -222,7 +222,11 @@
 
   <footer class="chapters-footer">
     <div class="chapters-footer-inner">
-      <span>© 2026 Willis Wee</span>
+      <span class="footer-meta">
+        <span>© 2026 Willis Wee</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-sg-clock" data-sg-clock>Singapore</span>
+      </span>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="/">Home</a>
         <a href="/work.html">Work</a>
@@ -246,6 +250,7 @@
         statusSelector: '#play-status',
         againLabel: 'Surprise again',
         openLabel: 'Open',
+        autoTriggerParam: 'surprise',
         getOpenLink: (el) => el.querySelector('.play-card-link'),
         getCountLabel: (n) => n === 1 ? '1 project' : n + ' projects',
         getPickLabel: (el) => 'Picked: ' + (el.querySelector('h2')?.textContent?.trim() || 'Project')
