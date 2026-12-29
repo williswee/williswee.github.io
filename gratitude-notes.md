@@ -1339,3 +1339,13 @@ What's yours?
 2️⃣ Updated family plans and finances. One less chore. :)
 
 3️⃣ Finished Harry Potter, all 8 films. Such a timeless series, super good, much joy to rewatch them.
+
+## Gratitude note #128
+
+*2026-12-30*
+
+1️⃣ Played tennis with the wife and kiddo. Finally it wasn't raining. Most likely the last tennis session of the year.
+
+2️⃣ Hosted a neighbor and his dog over for dinner. The kids were overly excited. Too much energy.
+
+3️⃣ Had a really nice wok hey-ish bee hoon. We loved it. Also had a good conversation with the wife. She's the MVP.
