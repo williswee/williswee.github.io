@@ -548,7 +548,7 @@
           dockOpenLink.href = href;
           if (isExternal) {
             dockOpenLink.setAttribute('target', '_blank');
-            dockOpenLink.setAttribute('rel', 'noopener noreferrer');
+            dockOpenLink.setAttribute('rel', (linkEl && linkEl.getAttribute('rel')) || 'noopener noreferrer');
           } else {
             dockOpenLink.removeAttribute('target');
             dockOpenLink.removeAttribute('rel');
