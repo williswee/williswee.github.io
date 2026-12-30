@@ -1349,3 +1349,13 @@ What's yours?
 2️⃣ Hosted a neighbor and his dog over for dinner. The kids were overly excited. Too much energy.
 
 3️⃣ Had a really nice wok hey-ish bee hoon. We loved it. Also had a good conversation with the wife. She's the MVP.
+
+## Gratitude note #129
+
+*2026-12-31*
+
+1️⃣ Gathered with friends. Good company and food. Played Saboteur again. Everyone’s getting wiser and older.
+
+2️⃣ Watched a Nat Geo documentary about emperor penguins. Educational. Good change. 🐧
+
+3️⃣ Simple dinner: chicken soup with macaroni. And then some treats from a giant Christmas hamper shared with the kids.
