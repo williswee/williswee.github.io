@@ -1359,3 +1359,13 @@ What's yours?
 2️⃣ Watched a Nat Geo documentary about emperor penguins. Educational. Good change. 🐧
 
 3️⃣ Simple dinner: chicken soup with macaroni. And then some treats from a giant Christmas hamper shared with the kids.
+
+## Gratitude note #130
+
+*2027-01-01*
+
+1️⃣ Gathered with friends again. More good company, food, and drinks. Kids had fun with good company too. Happy 2027!
+
+2️⃣ Visited my aunt. She looks healthy and strong. Proud of her.
+
+3️⃣ Had some alone time writing gratitude notes and updating [Lil Miss Doodle](https://lilmissdoodle.com/). So happy that one of the drawings brought so much joy to a baby. 🤍
